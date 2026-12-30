@@ -1,5 +1,6 @@
 ---
 title: C
+description: Compilar, ponteiros, memória, strings, structs, arquivos, headers.
 ---
 
 ## Compilar
@@ -19,6 +20,21 @@ title: C
 | --- | --- | --- |
 | `gdb <programa>` | Executa passo a passo: `break`, `run`, `next`, `print`, `bt`. | Falha de segmentação: `run` e depois `bt` mostram onde foi. |
 | `valgrind --leak-check=full <programa>` | Mostra vazamentos e leituras inválidas. | Conferir se todo `malloc` tem `free`. Não junte com sanitizers. |
+
+## Ponteiros
+
+Variável que guarda um endereço. Serve para uma função alterar o que é de quem chamou, percorrer vetores e usar memória do heap.
+
+<figura nome="ponteiro" />
+
+| Sintaxe | O que faz | Quando usar |
+| --- | --- | --- |
+| `&x` | Endereço de `x`. | Passar para quem vai alterar: `scanf("%d", &x)`. |
+| `*p` | O valor que está no endereço. | Ler ou alterar. Com `p` nulo, o programa cai. |
+| `p->campo` | O mesmo que `(*p).campo`. | Ponteiro para `struct`. |
+| `p[i]` | O mesmo que `*(p + i)`. | Vetores: o nome do vetor vira ponteiro para o primeiro item. |
+| `const char *s` | Promete não alterar o conteúdo. | Parâmetro só de leitura. |
+| `NULL` | "Não aponta para nada". | Valor inicial e depois do `free`. |
 
 ## Memória
 
@@ -69,6 +85,23 @@ title: C
 | `#define` | Troca texto antes da compilação. | Constantes e macros; ponha parênteses em tudo. |
 | `#ifndef` | Compila só se não estiver definido. | Evitar inclusão dupla de um `.h`. |
 
+## Headers
+
+O `.h` diz o que existe; o `.c` diz como é feito. Quem usa inclui só o `.h`.
+
+```c
+// pilha.h
+#ifndef PILHA_H
+#define PILHA_H
+
+typedef struct { int *itens; size_t n, cap; } Pilha;
+int empilha(Pilha *p, int valor);   // 0 se faltou memória
+
+#endif
+```
+
+Definir função ou variável global no `.h` dá "multiple definition" ao ligar: ali, só a declaração.
+
 ## Escolhas
 
 | Opção | Quando usar | Prós | Contras |
@@ -82,7 +115,6 @@ title: C
 
 | Conceito | O que é | Quando usar |
 | --- | --- | --- |
-| Ponteiro | Variável que guarda um endereço. | Alterar algo de outra função, vetores, estruturas ligadas. |
 | Ponteiro para função | Guarda o endereço de uma função. | Passar comportamento, como o comparador do `qsort`. |
 | Comportamento indefinido | Código sem significado no padrão: tudo pode acontecer. | "Funciona aqui, falha ali"? Rode com sanitizers. |
 | Vazamento de memória | Memória reservada que ninguém libera. | Grave em programa que fica aberto. |

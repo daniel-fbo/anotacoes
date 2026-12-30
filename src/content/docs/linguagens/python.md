@@ -1,5 +1,6 @@
 ---
 title: Python
+description: Tipos, coleções, comprehensions, decorators, venv, type hints, async.
 ---
 
 ## Ambiente
@@ -39,6 +40,58 @@ title: Python
 | `lambda` | Função de uma expressão. | `key=lambda p: p.idade`. |
 | `*args` e `**kwargs` | Recebem argumentos extras, posicionais e nomeados. | Repassar argumentos, como em um decorator. |
 | `:=` | Atribui dentro de uma expressão. | `while bloco := f.read(4096):`. |
+
+## Type hints
+
+O Python ignora ao rodar; quem confere é a IDE, o `mypy` ou o `pyright`. Valem mais nas assinaturas das funções.
+
+| Sintaxe | O que faz | Quando usar |
+| --- | --- | --- |
+| `def f(x: int) -> str` | Diz o que entra e o que sai. | Toda função que outros chamam. |
+| `list[str]`, `dict[str, int]` | Tipo dos itens. | Coleções. |
+| `str \| None` | Pode não haver valor. | Busca que pode não achar: obriga a conferir. |
+| `Literal["aberto", "pago"]` | Só estes valores. | Status e opções. |
+| `Protocol` | Aceita qualquer objeto com aqueles métodos. | Interface, sem precisar herdar. |
+
+## Decorators
+
+Função que recebe outra e devolve uma versão com algo em volta: tempo, log, permissão, nova tentativa.
+
+```python
+from functools import wraps
+from time import perf_counter
+
+def cronometra(f):
+    @wraps(f)                       # mantém o nome e a documentação de f
+    def nova(*args, **kwargs):
+        inicio = perf_counter()
+        try:
+            return f(*args, **kwargs)
+        finally:
+            print(f"{f.__name__}: {perf_counter() - inicio:.3f} s")
+    return nova
+
+@cronometra                         # o mesmo que relatorio = cronometra(relatorio)
+def relatorio(): ...
+```
+
+## Async
+
+Bom para esperar muitas coisas ao mesmo tempo, em uma thread só. Não acelera cálculo.
+
+```python
+import asyncio
+
+async def main():
+    async with asyncio.TaskGroup() as grupo:      # se uma falhar, cancela as outras
+        a = grupo.create_task(buscar("/produtos"))
+        b = grupo.create_task(buscar("/pedidos"))
+    print(a.result(), b.result())
+
+asyncio.run(main())
+```
+
+Dentro de `async def`, nada que bloqueie: `requests` e `time.sleep` param todas as tarefas. Use `httpx` e `asyncio.sleep`, ou `asyncio.to_thread(f)`.
 
 ## Funções úteis
 
@@ -87,7 +140,5 @@ title: Python
 | Conceito | O que é | Quando usar |
 | --- | --- | --- |
 | GIL | Trava que deixa uma thread por vez executar Python. | Explica por que threads não aceleram cálculo; há uma versão sem ele. |
-| Decorator | Função que envolve outra: `@nome`. | Cache, rotas, log. Use `functools.wraps`. |
 | Generator | Função que entrega valores aos poucos. | Só pode ser percorrido uma vez. |
-| Type hint | Anotação de tipo. Não é conferida ao executar. | Ajuda a IDE; confira com `mypy` ou `pyright`. |
 | Mutável e imutável | Listas mudam; textos, números e tuplas, não. | Nunca `def f(x=[])`: a lista é a mesma em todas as chamadas. |

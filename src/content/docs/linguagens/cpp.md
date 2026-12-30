@@ -1,5 +1,6 @@
 ---
 title: C++
+description: STL, referências, classes, RAII, smart pointers, templates.
 ---
 
 ## Compilar
@@ -65,6 +66,28 @@ title: C++
 | `template` | Código que serve para vários tipos. | Estrutura de dados genérica. |
 | `constexpr` | Permite calcular na compilação. | Constantes e tabelas. |
 | `using` | Dá outro nome a um tipo. | `using ll = long long;`. |
+
+## Classes
+
+```cpp
+class Conta {
+ public:
+  explicit Conta(int saldo) : saldo_{saldo} {}
+  int saldo() const { return saldo_; }
+  void deposita(int valor) { saldo_ += valor; }
+
+ private:
+  int saldo_;
+};
+```
+
+| Sintaxe | O que faz | Quando usar |
+| --- | --- | --- |
+| `: saldo_{saldo}` | Inicializa o campo antes do corpo do construtor. | Sempre; é obrigatório para referência e `const`. |
+| `const` depois do método | Promete não alterar o objeto. | Todo método que só lê: sem ele, não dá para chamar por `const&`. |
+| `explicit` | Impede conversão automática. | Construtor de um argumento. |
+| `virtual` e `override` | Permite que a filha troque o método. | Herança. A classe-mãe precisa de destrutor `virtual`. |
+| `= default`, `= delete` | Pede a versão automática, ou proíbe. | `Conta(const Conta&) = delete` impede cópia. |
 
 ## Ponteiros inteligentes
 

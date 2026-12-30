@@ -1,5 +1,6 @@
 ---
 title: Kotlin
+description: Null safety, data classes, funções de extensão, coleções, coroutines.
 ---
 
 ## Sintaxe
@@ -35,6 +36,16 @@ title: Kotlin
 | `with` | Várias chamadas no mesmo objeto. | Lê bem: "com isto, faça". | Não trata nulo. |
 | `apply` | Configurar um objeto recém-criado. | Usa `this` e devolve o próprio objeto. | Ruim para calcular outro valor. |
 | `also` | Efeito extra, como um log. | Usa `it` e devolve o próprio objeto. | Fácil esconder efeito importante. |
+
+## Funções de extensão
+
+Acrescentam uma função a um tipo que não é seu, sem herdar. Por dentro é uma função comum: não enxerga o que é `private`.
+
+```kotlin
+fun Int.emReais() = "R$ %.2f".format(this / 100.0)
+
+1990.emReais()   // R$ 19,90, conforme o idioma do sistema
+```
 
 ## Coleções
 
@@ -72,7 +83,6 @@ title: Kotlin
 
 | Conceito | O que é | Quando usar |
 | --- | --- | --- |
-| Função de extensão | Função nova para um tipo que você não controla. | `fun String.slug()`. Só vê o que é público. |
 | Null safety | Nulo faz parte do tipo e é conferido na compilação. | Cuidado com o que vem do Java: o compilador não garante. |
 | Concorrência estruturada | Corrotinas vivem dentro de um escopo; cancelou, todas param. | Evite `GlobalScope`: nada a cancela. |
 | Interoperabilidade com Java | Um chama o outro no mesmo projeto. | `@JvmStatic` e `@JvmOverloads` facilitam o uso pelo Java. |

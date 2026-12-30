@@ -1,5 +1,6 @@
 ---
 title: Java
+description: POO, coleções, generics, exceções, streams, Optional, threads.
 ---
 
 ## Comandos
@@ -11,6 +12,16 @@ title: Java
 | `java -jar <arquivo.jar>` | Executa um `.jar`. | Rodar a aplicação empacotada. |
 | `jshell` | Terminal interativo. | Experimentar uma API. |
 | `jar tf <arquivo.jar>` | Lista o conteúdo do `.jar`. | Conferir se um arquivo entrou no pacote. |
+
+## POO
+
+| Ideia | O que é | Exemplo |
+| --- | --- | --- |
+| Encapsulamento | O objeto cuida do próprio estado. | `conta.sacar(50)` confere o saldo; não há `setSaldo`. |
+| Herança | A filha recebe tudo da mãe: "é um". | `class Poupanca extends Conta`. Use pouco: amarra as duas. |
+| Composição | O objeto tem outros: "tem um". | `Pedido` tem uma lista de `Item`. É a escolha comum. |
+| Polimorfismo | A mesma chamada, um comportamento por classe. | `frete.calcular(p)` vale para qualquer `Frete`. |
+| Abstração | Mostrar o quê, esconder o como. | Quem usa `List` não sabe se é `ArrayList`. |
 
 ## Coleções
 
@@ -51,6 +62,27 @@ title: Java
 | `try-with-resources` | Fecha o recurso no fim, mesmo com erro. | Arquivo, conexão: tudo que é `AutoCloseable`. |
 | `final` | Impede reatribuir, sobrescrever ou herdar. | Campos injetados. O objeto apontado ainda pode mudar. |
 | `static` | Pertence à classe, não ao objeto. | Constantes e funções sem estado. |
+
+## Generics
+
+| Sintaxe | O que faz | Quando usar |
+| --- | --- | --- |
+| `class Caixa<T>` | O tipo é escolhido por quem usa. | Estrutura que serve para qualquer tipo, sem `cast`. |
+| `<T extends Comparable<T>>` | Só aceita tipos que se comparam. | O método precisa chamar `compareTo`. |
+| `List<? extends Number>` | Lista de `Number` ou de um subtipo. | Só vai **ler** dela. |
+| `List<? super Integer>` | Lista que aceita `Integer`. | Só vai **gravar** nela. |
+
+O tipo some ao compilar: não existe `new T()` nem `x instanceof List<String>` a partir de um `Object`.
+
+## Exceções
+
+| Sintaxe | O que faz | Quando usar |
+| --- | --- | --- |
+| `throw new X("...")` | Interrompe e sobe até alguém tratar. | Dado inválido, regra quebrada. Ponha o valor na mensagem. |
+| `throws IOException` | Avisa que o método pode lançar uma *checked*. | Quem chama é obrigado a tratar ou repassar. |
+| `catch (A \| B e)` | Trata dois tipos do mesmo jeito. | Só o que você sabe resolver ali. |
+| `new X("...", causa)` | Embrulha, guardando o erro original. | Trocar por uma exceção sua. Sem a causa, perde-se o `Caused by`. |
+| `finally` | Roda sempre. | Raro: para fechar recursos, `try-with-resources`. |
 
 ## Optional
 
