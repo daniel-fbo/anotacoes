@@ -59,6 +59,16 @@ title: PostgreSQL
 | `ANALYZE` | Atualiza as estatísticas do planejador. | Depois de uma carga grande. |
 | `CREATE INDEX CONCURRENTLY` | Cria o índice sem travar as escritas. | Tabela em uso. Não roda em transação; se falhar, deixa um índice inválido. |
 
+## Diagnóstico
+
+| Comando | O que faz | Quando usar |
+| --- | --- | --- |
+| `SELECT * FROM pg_stat_activity` | Mostra as conexões e o que cada uma executa. | Banco lento ou travado: ache o `pid` do culpado. |
+| `SELECT pg_blocking_pids(<pid>)` | Mostra quem está bloqueando o processo. | Consulta parada esperando uma trava. |
+| `SELECT pg_cancel_backend(<pid>)` | Cancela a consulta e mantém a conexão. | Primeira tentativa. |
+| `SELECT pg_terminate_backend(<pid>)` | **Derruba a conexão** e desfaz a transação dela. | O cancelamento não resolveu, ou a transação ficou aberta. |
+| `SELECT pg_size_pretty(pg_total_relation_size('<tabela>'))` | Tamanho da tabela com os índices. | Descobrir o que ocupa o disco. |
+
 ## Níveis de isolamento
 
 | Nível | Quando usar | Prós | Contras |
@@ -75,6 +85,16 @@ title: PostgreSQL
 | `RETURNING` | Devolve as linhas alteradas. | Pegar o `id` gerado sem outra consulta. |
 | `FOR UPDATE SKIP LOCKED` | Trava linhas livres e pula as já travadas. | Fila de tarefas com vários consumidores. |
 | `DISTINCT ON` | Fica com a primeira linha de cada grupo. | O último pedido de cada cliente; depende do `ORDER BY`. |
+| `ILIKE` | `LIKE` sem diferenciar maiúsculas. | Busca por nome digitado pelo usuário. |
+| `FILTER (WHERE ...)` | Limita as linhas de uma agregação. | `COUNT(*) FILTER (WHERE pago)`, no lugar do `CASE`. |
+| `string_agg(coluna, ', ')` | Junta os textos do grupo em um só. | As etiquetas de cada post em uma linha. |
+| `date_trunc('month', data)` | Corta a data no início do período. | Agrupar vendas por mês. |
+| `generate_series(a, b, passo)` | Gera uma sequência de números ou datas. | Mostrar também os dias sem venda, com `LEFT JOIN`. |
+| `LATERAL` | A subconsulta enxerga a linha da tabela anterior. | Os três últimos pedidos de cada cliente. |
+| `MERGE` | Insere, atualiza ou apaga conforme haja par (versão 15+). | Sincronizar com uma tabela de carga; para upsert comum, `ON CONFLICT`. |
+| `NULLS LAST` | Põe os nulos no fim. | `ORDER BY ... DESC`, que por padrão começa pelos nulos. |
+| `CREATE MATERIALIZED VIEW` | Guarda em disco o resultado de uma consulta. | Relatório pesado que pode estar um pouco desatualizado. |
+| `REFRESH MATERIALIZED VIEW CONCURRENTLY` | Atualiza sem bloquear a leitura. | View em uso; exige um índice único nela. |
 
 ## Conceitos
 
