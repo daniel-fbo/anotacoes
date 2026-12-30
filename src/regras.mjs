@@ -7,6 +7,8 @@ import { lerTabelas } from "./notas.mjs";
 export const LIMITE = 180;
 export const PARAGRAFO = 320;
 export const CODIGO = 24;
+/** Mínimo da abertura: o que é, o propósito e por que importa. */
+export const ABERTURA = 150;
 /** Colunas permitidas depois da primeira, que é livre. */
 export const COLUNAS = [
   "O que faz",
@@ -46,6 +48,16 @@ export function problemas(caminho, texto) {
   // O início mostra a descrição de cada tópico.
   if (topicos.has(id) && !/^description: \S/m.test(frente))
     lista.push(`${caminho}: falta "description" no frontmatter`);
+
+  const abertura = texto
+    .replace(/^---\n[\s\S]*?\n---\n/, "")
+    .split(/^(?:##|\||<|```)/m)[0];
+  if (
+    conhecidas.has(id) &&
+    id !== "glossario" &&
+    abertura.trim().length < ABERTURA
+  )
+    lista.push(`${caminho}: falta a abertura (o que é e por que importa)`);
 
   let cerca = 0;
   let seguidos = 0;

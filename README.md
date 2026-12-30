@@ -11,7 +11,7 @@ Site estático em [Astro](https://astro.build) + [Starlight](https://starlight.a
 - `src/content/docs/<fase>/<pagina>.md`: o conteúdo. A `description` de cada tópico aparece no início.
 - `src/categorias.mjs`: as fases, a ordem das páginas e quais são ferramentas de um tópico. Página nova entra aqui.
 - `src/figuras.ts`: os desenhos, em SVG feito no build. No Markdown, `<figura nome="url" />`.
-- `src/regras.mjs`: o que mantém as páginas leves, conferido em todo deploy: colunas permitidas, tamanho de célula, de parágrafo e de código, e no máximo dois parágrafos seguidos.
+- `src/regras.mjs`: o que mantém as páginas leves, conferido em todo deploy: abertura em toda página, colunas permitidas, tamanho de célula, de parágrafo e de código, e no máximo dois parágrafos seguidos.
 - `src/estilos/tema.css`: a paleta, única.
 
 ## Comandos

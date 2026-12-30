@@ -3,8 +3,9 @@ import { test } from "node:test";
 import { contar, lerTabelas } from "../src/notas.mjs";
 import { problemas } from "../src/regras.mjs";
 
+const ABRE = "O que é e por que importa. ".repeat(8).trim();
 const pagina = (linhas, colunas = "| Comando | O que faz | Quando usar |") =>
-  `---\ntitle: X\n---\n\n## Seção\n\n${colunas}\n|${" --- |".repeat(colunas.split("|").length - 2)}\n${linhas}\n`;
+  `---\ntitle: X\n---\n\n${ABRE}\n\n## Seção\n\n${colunas}\n|${" --- |".repeat(colunas.split("|").length - 2)}\n${linhas}\n`;
 
 test("lê seção, colunas, linhas e número da linha", () => {
   const [t] = lerTabelas(pagina("| `a` | faz | |\n| `b` | | |"));
@@ -13,8 +14,8 @@ test("lê seção, colunas, linhas e número da linha", () => {
   assert.deepEqual(
     t.linhas.map((l) => [l.linha, l.celulas]),
     [
-      [9, ["`a`", "faz", ""]],
-      [10, ["`b`", "", ""]],
+      [11, ["`a`", "faz", ""]],
+      [12, ["`b`", "", ""]],
     ],
   );
 });
@@ -49,6 +50,7 @@ test("página correta não tem problemas", () => {
 
 const F = "construcao/sql.md";
 const casos = [
+  ["sem abertura", F, "---\ntitle: X\n---\n\n## Oi\n", /abertura/],
   ["página fora do menu", "outra/x.md", pagina("| `a` | b | c |"), /outra/],
   [
     "tópico sem descrição",
@@ -56,7 +58,7 @@ const casos = [
     pagina("| `a` | b | c |"),
     /descr/,
   ],
-  ["sem título", F, "## Oi\n", /title/],
+  ["sem título", F, `${ABRE}\n\n## Oi\n`, /title/],
   ["célula a mais", F, pagina("| `a` | b | c | d |"), /4 células/],
   ["repetida", F, pagina("| `a` | b | |\n| `A` | c | |"), /repetido/],
   ["longa", F, pagina(`| \`a\` | ${"b".repeat(181)} | |`), /181/],
