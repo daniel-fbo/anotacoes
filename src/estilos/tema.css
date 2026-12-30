@@ -2,10 +2,10 @@
    um único destaque quente. O céu é o cabeçalho; o texto fica no mar (tema
    escuro) ou no papel (tema claro). */
 
-/* Todos os tamanhos partem daqui: 112% do padrão do navegador, como no
-   portfólio. */
+/* Todos os tamanhos partem daqui: 121% do padrão do navegador (112% do
+   portfólio, mais 8%). */
 html {
-  font-size: 112%;
+  font-size: 121%;
 }
 
 :root {
@@ -194,6 +194,31 @@ header button[data-open-modal] > kbd {
   }
 }
 
+/* Celular estreito: o nome em duas linhas, em vez de cortado. */
+@media (width < 27rem) {
+  .marca {
+    line-height: 1.1;
+    white-space: normal;
+  }
+  .marca span {
+    width: min-content;
+  }
+}
+@media (width < 22rem) {
+  .marca .emblema {
+    display: none;
+  }
+}
+
+/* A busca mede em pixels: acompanha a letra do site pela escala. O trecho já
+   é em rem. */
+#starlight__search {
+  --pagefind-ui-scale: 0.864;
+}
+#starlight__search .pagefind-ui__result-excerpt {
+  font-size: 0.8rem;
+}
+
 /* Menu do celular: na linha de cima, não sobre a cidade. */
 .sl-menu-button {
   top: calc((var(--linha) - var(--sl-menu-button-size)) / 2);
@@ -372,8 +397,11 @@ header button[data-open-modal] > kbd {
 }
 
 @media (max-width: 40rem) {
+  /* De borda a borda, para a letra do desenho não encolher. */
   .figura {
-    padding: 0.9rem 0.4rem;
+    margin-inline: calc(-1 * var(--sl-content-pad-x));
+    padding: 0.9rem 0.25rem;
+    border-inline: 0;
   }
   .figura figcaption {
     padding-inline: 0.6rem;
@@ -391,8 +419,8 @@ header button[data-open-modal] > kbd {
 
 /* Início: fases em colunas; em cada tópico, o que há dentro dele. */
 .indice {
-  columns: 17rem;
-  column-gap: 2.5rem;
+  columns: 15.6rem;
+  column-gap: 2.3rem;
   margin-top: 2rem;
 }
 .indice section {

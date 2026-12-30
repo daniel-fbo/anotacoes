@@ -9,7 +9,7 @@ const esc = (t: string) =>
 const n = (v: number) => Math.round(v * 10) / 10;
 
 const svg = (w: number, h: number, ...corpo: string[]) =>
-  `<svg viewBox="0 0 ${w} ${h}" width="${w}" aria-hidden="true">${corpo.join("")}</svg>`;
+  `<svg viewBox="0 0 ${w} ${h}" width="${n((w * 1.08) / 19.36)}rem" aria-hidden="true">${corpo.join("")}</svg>`;
 
 const texto = (
   x: number,
