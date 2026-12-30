@@ -3,3 +3,4 @@ dist/
 .tmp/
 package-lock.json
 *.local.md
+src/content/docs/
