@@ -37,6 +37,7 @@ title: Glossário
 | Lock otimista | Não trava: confere uma versão ao gravar e falha se alguém mudou antes. | `@Version` no JPA |
 | Lock pessimista | Trava a linha enquanto trabalha; os outros esperam. | `SELECT ... FOR UPDATE` no [PostgreSQL](/anotacoes/back-end/postgresql/) |
 | Migração | Mudança de estrutura do banco em arquivo versionado. | [Flyway](/anotacoes/back-end/flyway/) |
+| N+1 | Uma consulta para a lista e mais uma para cada item. Troque por um `JOIN` ou busca em lote. | ORMs: Hibernate no [Spring](/anotacoes/back-end/spring/), SQLAlchemy |
 | ORM | Biblioteca que liga classes a tabelas e gera o SQL. | Hibernate no [Spring](/anotacoes/back-end/spring/), SQLAlchemy |
 | Pool de conexões | Conexões abertas e reaproveitadas, porque abrir custa caro. | HikariCP no [Spring](/anotacoes/back-end/spring/) |
 | Replicação | Manter cópias do banco em outros servidores. | Leitura em escala e recuperação |
