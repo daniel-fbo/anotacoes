@@ -263,19 +263,153 @@ header button[data-open-modal] > kbd {
   color: var(--sl-color-gray-5);
 }
 
-/* Início */
-.indice {
+/* Desenhos: traço na cor do texto, um destaque e um apoio mais fraco. */
+.figura {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1rem 0.9rem;
+  border: 1px solid var(--sl-color-gray-5);
+  background: var(--sl-color-bg-sidebar);
+}
+.figura > svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+.figura figcaption {
+  max-width: 34rem;
+  margin: 0.9rem auto 0;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+.figura code {
+  white-space: nowrap;
+  color: var(--sl-color-white);
+  font-family: var(--__sl-font-mono);
+  font-size: var(--sl-text-code);
+}
+.figura text {
+  fill: var(--sl-color-gray-1);
+  font-size: 14px;
+  dominant-baseline: central;
+}
+.figura .titulo {
+  fill: var(--sl-color-white);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.figura .nota {
+  fill: var(--sl-color-gray-3);
+  font-size: 13px;
+}
+/* Texto sobre uma linha: a cor do fundo contorna as letras. */
+.figura .fundo {
+  paint-order: stroke;
+  stroke: var(--sl-color-bg-sidebar);
+  stroke-width: 6px;
+}
+.figura :is(rect, circle, .forma) {
+  fill: var(--sl-color-black);
+  stroke: var(--sl-color-gray-4);
+  stroke-width: 1.25;
+}
+.figura :is(rect, circle, .forma).forte {
+  stroke: var(--destaque);
+  stroke-width: 2;
+}
+.figura :is(rect, circle).leve {
+  fill: var(--sl-color-bg-sidebar);
+  stroke: var(--sl-color-gray-4);
+  stroke-dasharray: 4 4;
+}
+.figura .linha path {
+  fill: none;
+  stroke: var(--sl-color-gray-3);
+  stroke-width: 1.5;
+}
+.figura .linha .ponta {
+  fill: var(--sl-color-gray-3);
+  stroke: none;
+}
+.figura .linha.forte path {
+  stroke: var(--destaque);
+  stroke-width: 2;
+}
+.figura .linha.forte .ponta {
+  fill: var(--destaque);
+  stroke: none;
+}
+.figura .linha.leve path {
+  stroke: var(--sl-color-gray-5);
+}
+.demos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.demos code {
+  font-size: var(--sl-text-2xs);
+}
+.demos .flex {
+  display: flex;
+  gap: 0.35rem;
+  height: 4.75rem;
+  margin-top: 0.3rem;
+  padding: 0.35rem;
+  border: 1px dashed var(--sl-color-gray-4);
+}
+.demos i {
+  display: grid;
+  place-items: center;
+  min-width: 1.9rem;
+  min-height: 1.1rem;
+  background: var(--destaque);
+  color: var(--sl-color-text-invert);
+  font: 700 var(--sl-text-2xs) / 1 var(--__sl-font);
+}
+
+@media (max-width: 40rem) {
+  .figura {
+    padding: 0.9rem 0.4rem;
+  }
+  .figura figcaption {
+    padding-inline: 0.6rem;
+  }
+}
+
+/* Menu: ferramentas recuadas sob o tópico. */
+.sidebar-content a.ferramenta {
+  margin-inline-start: 0.9rem;
+  color: var(--sl-color-gray-3);
+}
+.sidebar-content a.ferramenta[aria-current="page"] {
+  color: var(--sl-color-text-invert);
+}
+
+/* Início: fases em colunas; em cada tópico, o que há dentro dele. */
+.indice {
+  columns: 17rem;
+  column-gap: 2.5rem;
   margin-top: 2rem;
 }
+.indice section {
+  break-inside: avoid;
+  margin-bottom: 2.5rem;
+}
 .indice h2 {
-  padding-bottom: 0.6rem;
-  border-bottom: 2px solid var(--sl-color-accent);
   color: var(--sl-color-white);
   font-size: var(--sl-text-h3);
   line-height: 1.4;
+}
+.indice p {
+  margin: 0;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--sl-color-accent);
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
 }
 .indice ul {
   margin: 0;
@@ -283,24 +417,33 @@ header button[data-open-modal] > kbd {
   list-style: none;
 }
 .indice li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  padding: 0.6rem 0;
   border-bottom: 1px solid var(--sl-color-gray-5);
-  font-variant-numeric: tabular-nums;
 }
 .indice a {
-  flex: 1;
-  padding: 0.55rem 0;
   color: var(--sl-color-white);
-  font-weight: 700;
   text-decoration: none;
 }
 .indice a:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.indice li span {
+.indice li > a {
+  display: block;
+  font-weight: 700;
+}
+.indice small {
+  display: block;
   color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-xs);
+  line-height: 1.45;
+}
+.indice li span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
   font-size: var(--sl-text-sm);
+}
+.indice span a {
+  color: var(--sl-color-text-accent);
 }

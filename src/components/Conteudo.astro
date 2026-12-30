@@ -1,11 +1,19 @@
 ---
 import Padrao from "@astrojs/starlight/components/MarkdownContent.astro";
+import { figuras } from "../figuras";
 
-// Código curto não quebra no meio: sem isso, `-D` vira "-" e "D" em duas linhas.
-const html = (await Astro.slots.render("default")).replace(
-  /<code( dir="[a-z]+")?>((?:[^<&]|&[#\w]+;){1,18})<\/code>/g,
-  '<code$1 class="curto">$2</code>',
-);
+const html = (await Astro.slots.render("default"))
+  // Código curto não quebra no meio: sem isso, `-D` vira "-" e "D" em duas linhas.
+  .replace(
+    /<code( dir="[a-z]+")?>((?:[^<&]|&[#\w]+;){1,18})<\/code>/g,
+    '<code$1 class="curto">$2</code>',
+  )
+  // <figura nome="x" /> no Markdown vira o desenho `x` de src/figuras.ts.
+  .replace(/<figura nome="([^"]*)" ?\/?>(?:<\/figura>)?/g, (_, nome) => {
+    if (!figuras[nome]) throw new Error(`Não há a figura "${nome}"`);
+    const { desenho, legenda } = figuras[nome];
+    return `<figure class="figura not-content" data-pagefind-ignore>${desenho}<figcaption>${legenda}</figcaption></figure>`;
+  });
 ---
 
 <Padrao>
