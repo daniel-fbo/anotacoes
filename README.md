@@ -9,10 +9,10 @@ Comandos, conceitos e glossário das ferramentas que uso, em tabelas curtas: o q
 Site estático em [Astro](https://astro.build) + [Starlight](https://starlight.astro.build), publicado no GitHub Pages a cada push na `main`.
 
 - `src/content/docs/<categoria>/<ferramenta>.md`: uma página por ferramenta. Um arquivo novo entra sozinho no menu, na busca e no início.
-- `src/categorias.mjs`: as categorias. Cada uma tem uma paleta em `src/estilos/tema.css`.
+- `src/categorias.mjs`: as categorias. A paleta, única, fica em `src/estilos/tema.css`.
 - `src/regras.mjs`: o formato das tabelas, conferido em todo deploy.
 
-Linha só com a primeira coluna é espaço a preencher. O início mostra quantas já têm nota.
+Linha só com a primeira coluna é espaço a preencher. O início mostra o número de notas ou, se faltar alguma, quantas já foram feitas.
 
 ## Comandos
 

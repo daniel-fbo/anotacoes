@@ -35,6 +35,7 @@ export default defineConfig({
       ],
       components: {
         Header: "./src/components/Cabecalho.astro",
+        MarkdownContent: "./src/components/Conteudo.astro",
         SiteTitle: "./src/components/Marca.astro",
       },
       customCss: [

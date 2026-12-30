@@ -16,7 +16,7 @@ morro += `L${LARGURA} ${BASE}Z`;
 let predios = "";
 let janelas = "";
 for (let x = 8; x < LARGURA - 30;) {
-  // Dois bairros altos por volta; entre eles, casas baixas, onde a fruta nasce.
+  // Bairros altos espaçados; entre eles, casas baixas.
   const alto = Math.cos((x - 90) / 199) > 0.6;
   const largura = alto ? 11 + sorteio() * 13 : 15 + sorteio() * 15;
   const altura = alto ? 15 + sorteio() * 22 : 6 + sorteio() * 6;

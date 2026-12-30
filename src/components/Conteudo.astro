@@ -1,0 +1,13 @@
+---
+import Padrao from "@astrojs/starlight/components/MarkdownContent.astro";
+
+// Código curto não quebra no meio: sem isso, `-D` vira "-" e "D" em duas linhas.
+const html = (await Astro.slots.render("default")).replace(
+  /<code( dir="[a-z]+")?>((?:[^<&]|&[#\w]+;){1,18})<\/code>/g,
+  '<code$1 class="curto">$2</code>',
+);
+---
+
+<Padrao>
+  <Fragment set:html={html} />
+</Padrao>

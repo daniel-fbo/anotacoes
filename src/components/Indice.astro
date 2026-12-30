@@ -1,5 +1,5 @@
 ---
-// Início: uma faixa por categoria, com as páginas e quantas linhas já têm nota.
+// Início: uma lista por categoria, com as páginas e quantas linhas já têm nota.
 import { getCollection } from "astro:content";
 import { categorias } from "../categorias.mjs";
 import { contar } from "../notas.mjs";
@@ -17,7 +17,7 @@ const paginas = (await getCollection("docs"))
 
 <div class="indice not-content">
   {categorias.map(({ id, nome }) => (
-    <section data-paleta={id}>
+    <section>
       <h2>{nome}</h2>
       <ul>
         {paginas
@@ -25,8 +25,8 @@ const paginas = (await getCollection("docs"))
           .map((p) => (
             <li>
               <a href={`${base}/${p.id}/`}>{p.titulo}</a>
-              <span title="linhas anotadas / total">
-                {p.feitas}/{p.total}
+              <span title="notas">
+                {p.feitas === p.total ? p.total : `${p.feitas}/${p.total}`}
               </span>
             </li>
           ))}
