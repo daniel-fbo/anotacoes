@@ -264,7 +264,7 @@ header button[data-open-modal] > kbd {
   fill: var(--morro);
 }
 
-@media (max-width: 50rem) {
+@media (width < 50rem) {
   header button[data-open-modal] {
     justify-content: center;
     width: 2.25rem;
