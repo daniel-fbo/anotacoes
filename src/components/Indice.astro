@@ -1,0 +1,36 @@
+---
+// Início: uma faixa por categoria, com as páginas e quantas linhas já têm nota.
+import { getCollection } from "astro:content";
+import { categorias } from "../categorias.mjs";
+import { contar } from "../notas.mjs";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const ordem = new Intl.Collator("pt-BR");
+const paginas = (await getCollection("docs"))
+  .map(({ id, body, data }) => ({
+    id,
+    titulo: data.title,
+    ...contar(body ?? ""),
+  }))
+  .sort((a, b) => ordem.compare(a.titulo, b.titulo));
+---
+
+<div class="indice not-content">
+  {categorias.map(({ id, nome }) => (
+    <section data-paleta={id}>
+      <h2>{nome}</h2>
+      <ul>
+        {paginas
+          .filter((p) => p.id.startsWith(`${id}/`))
+          .map((p) => (
+            <li>
+              <a href={`${base}/${p.id}/`}>{p.titulo}</a>
+              <span title="linhas anotadas / total">
+                {p.feitas}/{p.total}
+              </span>
+            </li>
+          ))}
+      </ul>
+    </section>
+  ))}
+</div>

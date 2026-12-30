@@ -1,0 +1,386 @@
+/* Identidade do portfólio sobre o Starlight. O céu é o cabeçalho e o texto fica
+   no mar (tema escuro) ou no papel (tema claro). Cada categoria é uma hora do
+   dia, com paleta própria. */
+
+/* Pôr do sol: início e glossário */
+:root,
+[data-paleta] {
+  --ceu1: #ffc08a;
+  --ceu2: #ff9272;
+  --ceu3: #ee6a74;
+  --morro: #a8425f;
+  --casa: #4a2148;
+  --fruta: #ffd95e;
+  --nome: #3a1238;
+  --mar: #143a52;
+  --fundo: #0a2438;
+  --tinta: #a13a58; /* links no tema claro */
+  --x: 680; /* posição da fruta no céu, em px */
+}
+/* Hora azul */
+:root:has([data-categoria="linguagens"]),
+[data-paleta="linguagens"] {
+  --ceu1: #7ea6e0;
+  --ceu2: #5b7fca;
+  --ceu3: #4560ab;
+  --morro: #2f4386;
+  --casa: #1a2455;
+  --fruta: #ffc14d;
+  --nome: #0e1740;
+  --mar: #15366a;
+  --fundo: #0b1f45;
+  --tinta: #2f4386;
+  --x: 730;
+}
+/* Anoitecer */
+:root:has([data-categoria="back-end"]),
+[data-paleta="back-end"] {
+  --ceu1: #4b3f86;
+  --ceu2: #7a4c98;
+  --ceu3: #c0608f;
+  --morro: #5a2f6e;
+  --casa: #27163f;
+  --fruta: #ffb48f;
+  --nome: #fff4dc;
+  --mar: #2b2358;
+  --fundo: #18133a;
+  --tinta: #6a3582;
+  --x: 780;
+}
+/* Noite alta */
+:root:has([data-categoria="build"]),
+[data-paleta="build"] {
+  --ceu1: #1c2b5e;
+  --ceu2: #24397a;
+  --ceu3: #325096;
+  --morro: #182554;
+  --casa: #0b1230;
+  --fruta: #fff0b8;
+  --nome: #fff4dc;
+  --mar: #0f2350;
+  --fundo: #081433;
+  --tinta: #24397a;
+  --x: 830;
+}
+/* Amanhecer */
+:root:has([data-categoria="testes"]),
+[data-paleta="testes"] {
+  --ceu1: #9fd6d2;
+  --ceu2: #c9dfc9;
+  --ceu3: #ffd0a6;
+  --morro: #6fa3a6;
+  --casa: #2c5a68;
+  --fruta: #ffa183;
+  --nome: #123c49;
+  --mar: #174b5a;
+  --fundo: #0d3644;
+  --tinta: #1f6273;
+  --x: 880;
+}
+/* Manhã */
+:root:has([data-categoria="versionamento"]),
+[data-paleta="versionamento"] {
+  --ceu1: #ffe3a3;
+  --ceu2: #f7c98b;
+  --ceu3: #9ccfb0;
+  --morro: #4f9180;
+  --casa: #1f4a45;
+  --fruta: #ff9a5c;
+  --nome: #17403c;
+  --mar: #17483f;
+  --fundo: #0c302b;
+  --tinta: #1d6455;
+  --x: 930;
+}
+
+:root {
+  --claro: #fff4dc;
+  --papel: #fffaf0;
+  --friso: 2.25rem;
+  --linha: 3.5rem;
+
+  --sl-font: "Zen Kaku Gothic New";
+  --sl-font-mono: "M PLUS 1 Code";
+  --titulo: "Dela Gothic One", var(--sl-font), system-ui, sans-serif;
+  --sl-nav-height: calc(var(--linha) + var(--friso));
+  --sl-content-width: 58rem;
+  --sl-sidebar-width: 16rem;
+  --sl-line-height: 1.6;
+  --sl-text-h1: 2rem;
+  --sl-text-h2: 1.35rem;
+  --sl-text-h3: 1.1rem;
+
+  /* Tema escuro: tudo sai do mar da paleta. */
+  --sl-color-white: var(--claro);
+  --sl-color-gray-1: color-mix(in oklab, var(--claro) 94%, var(--fundo));
+  --sl-color-gray-2: color-mix(in oklab, var(--claro) 86%, var(--fundo));
+  --sl-color-gray-3: color-mix(in oklab, var(--claro) 68%, var(--fundo));
+  --sl-color-gray-4: color-mix(in oklab, var(--claro) 45%, var(--fundo));
+  --sl-color-gray-5: color-mix(in oklab, var(--claro) 20%, var(--fundo));
+  --sl-color-gray-6: var(--mar);
+  --sl-color-black: var(--fundo);
+  --sl-color-accent-low: var(--mar);
+  --sl-color-accent: var(--fruta);
+  --sl-color-accent-high: var(--fruta);
+  --sl-color-text-invert: #1a1433;
+  --sl-color-bg-sidebar: color-mix(in oklab, var(--mar) 55%, var(--fundo));
+  --sl-color-bg-inline-code: var(--mar);
+  --sl-color-hairline-shade: transparent;
+}
+:root[data-theme="light"] {
+  --sl-color-white: var(--fundo);
+  --sl-color-gray-1: color-mix(in oklab, var(--fundo) 94%, var(--papel));
+  --sl-color-gray-2: color-mix(in oklab, var(--fundo) 88%, var(--papel));
+  --sl-color-gray-3: color-mix(in oklab, var(--fundo) 74%, var(--papel));
+  --sl-color-gray-4: color-mix(in oklab, var(--fundo) 50%, var(--papel));
+  --sl-color-gray-5: color-mix(in oklab, var(--fundo) 20%, var(--papel));
+  --sl-color-gray-6: color-mix(in oklab, var(--fundo) 8%, var(--papel));
+  --sl-color-gray-7: color-mix(in oklab, var(--fundo) 4%, var(--papel));
+  --sl-color-black: var(--papel);
+  --sl-color-accent-low: color-mix(in oklab, var(--tinta) 14%, var(--papel));
+  --sl-color-accent: var(--tinta);
+  --sl-color-accent-high: var(--tinta);
+  --sl-color-text-invert: var(--papel);
+  --sl-color-bg-sidebar: var(--sl-color-gray-7);
+  --sl-color-bg-inline-code: var(--sl-color-gray-6);
+}
+
+h1,
+.sl-markdown-content :is(h2, h3),
+.indice h2 {
+  font-family: var(--titulo);
+  font-weight: 400;
+}
+
+/* Cabeçalho: céu em faixas, cidade embaixo e a linha do horizonte. */
+header.header {
+  padding-block: 0;
+  border-bottom: 3px solid var(--claro);
+  background: linear-gradient(
+    var(--ceu1) 48%,
+    var(--ceu2) 48% 76%,
+    var(--ceu3) 76%
+  );
+}
+:root[data-theme="light"] header.header {
+  border-color: var(--fundo);
+}
+.cabecalho > .header {
+  height: var(--linha);
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--nome);
+  font: 400 1.15rem/1 var(--titulo);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.marca .emblema {
+  width: 2rem;
+  flex: none;
+}
+.marca :is(.e-fruta, .e-folha) {
+  fill: var(--nome);
+}
+.marca .e-antena {
+  stroke: var(--nome);
+}
+.marca .e-mar {
+  fill: var(--ceu2);
+}
+.marca .e-folha {
+  stroke: var(--ceu1);
+}
+.cabecalho :is(.social-icons a, starlight-theme-select label) {
+  color: var(--nome);
+}
+.cabecalho starlight-theme-select option {
+  color: initial;
+}
+.cabecalho .social-icons::after {
+  border-color: var(--nome);
+}
+.cabecalho :focus-visible {
+  outline-color: var(--nome);
+}
+header button[data-open-modal] {
+  border-color: transparent;
+  border-radius: 2rem;
+  background: var(--mar);
+  color: var(--claro);
+}
+header button[data-open-modal]:hover {
+  border-color: var(--claro);
+  color: var(--claro);
+}
+header button[data-open-modal] > kbd {
+  background: var(--fundo);
+}
+
+.friso {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--friso);
+  pointer-events: none;
+}
+.friso > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.f-morro {
+  fill: var(--morro);
+}
+.f-predios {
+  fill: var(--casa);
+}
+.f-janelas {
+  fill: #ffe07a;
+}
+/* A fruta nasce atrás da cidade, em um ponto por categoria. */
+.astro {
+  position: absolute;
+  bottom: 0.35rem;
+  left: min(var(--x) * 1px, 100% - 3rem);
+  transform: translateX(-50%);
+}
+.astro .emblema {
+  display: block;
+  width: 2.3rem;
+}
+.astro .e-antena {
+  stroke: var(--fruta);
+}
+.astro .e-fruta {
+  fill: var(--fruta);
+}
+.astro .e-folha {
+  fill: var(--casa);
+}
+.astro .e-mar {
+  fill: var(--morro);
+}
+
+@media (max-width: 50rem) {
+  header button[data-open-modal] {
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    font-size: 1rem;
+  }
+}
+
+/* Menu do celular: na linha de cima, não sobre a cidade. */
+.sl-menu-button {
+  top: calc((var(--linha) - var(--sl-menu-button-size)) / 2);
+}
+
+/* Tabelas: primeira coluna em destaque e espaço vazio visível. */
+.sl-markdown-content table:not(:where(.not-content *)) {
+  display: table;
+  width: 100%;
+  font-size: var(--sl-text-sm);
+  line-height: 1.5;
+}
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+  padding: 0.55rem 0.9rem;
+}
+.sl-markdown-content th:not(:where(.not-content *)) {
+  border-bottom: 2px solid var(--sl-color-accent);
+  white-space: nowrap;
+}
+.sl-markdown-content td:first-child {
+  width: 30%;
+  color: var(--sl-color-white);
+  font-weight: 700;
+}
+.sl-markdown-content td:first-child code {
+  font-weight: 400;
+}
+.sl-markdown-content td:empty::after {
+  content: "–";
+  color: var(--sl-color-gray-4);
+}
+.sl-markdown-content table:not(:has(tbody td))::after {
+  content: "Nada anotado ainda.";
+  display: table-caption;
+  caption-side: bottom;
+  padding-top: 0.6rem;
+  color: var(--sl-color-gray-3);
+}
+.sl-markdown-content :not(pre) > code {
+  display: inline-block; /* `-D` não quebra no hífen */
+  max-width: 100%;
+  border-radius: 0.3rem;
+  overflow-wrap: anywhere;
+}
+/* No celular a tabela rola para o lado em vez de espremer as colunas. */
+@media (max-width: 40rem) {
+  .sl-markdown-content table:not(:where(.not-content *)) {
+    display: block;
+    overflow-x: auto;
+  }
+  .sl-markdown-content td {
+    min-width: 9.5rem;
+  }
+  .sl-markdown-content td:first-child {
+    min-width: 11.5rem;
+  }
+}
+
+/* Âncora dos títulos: discreta até o foco ou o mouse. */
+.sl-anchor-link:not(:hover, :focus-visible) {
+  color: var(--sl-color-gray-5);
+}
+
+/* Início */
+.indice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.indice h2 {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 3px solid var(--sl-color-white);
+  background: linear-gradient(
+    var(--ceu1) 55%,
+    var(--ceu2) 55% 82%,
+    var(--ceu3) 82%
+  );
+  color: var(--nome);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+.indice ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.indice li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--sl-color-gray-5);
+  font-variant-numeric: tabular-nums;
+}
+.indice a {
+  flex: 1;
+  padding: 0.55rem 0.9rem;
+  color: var(--sl-color-white);
+  font-weight: 700;
+  text-decoration: none;
+}
+.indice a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.indice li span {
+  padding-right: 0.9rem;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+}
