@@ -112,6 +112,10 @@ header.header {
 .cabecalho > .header {
   height: var(--linha);
 }
+/* Um pouco acima do meio, para se afastar da cidade. */
+.cabecalho .title-wrapper {
+  translate: 0 -0.3rem;
+}
 .marca {
   display: flex;
   align-items: center;
