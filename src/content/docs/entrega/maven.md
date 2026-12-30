@@ -2,6 +2,10 @@
 title: Maven
 ---
 
+Maven é a ferramenta de build tradicional do Java. O `pom.xml` diz o nome do projeto e de quais bibliotecas ele depende; o Maven baixa tudo, compila, testa e gera o `.jar`.
+
+Ele aposta na convenção: o código fica sempre em `src/main/java` e as etapas têm sempre a mesma ordem. Por isso, quem conhece um projeto Maven sabe mexer em qualquer outro. Entender as fases é o que mais ajuda no dia a dia.
+
 ## Ciclos de vida
 
 | Ciclo | O que é | Quando usar |

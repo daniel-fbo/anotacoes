@@ -3,6 +3,10 @@ title: Python
 description: Tipos, coleções, comprehensions, decorators, venv, type hints, async.
 ---
 
+Python troca velocidade de execução por velocidade de escrita: lê-se quase como texto e há biblioteca para tudo. Domina dados e inteligência artificial, e serve bem para APIs, automação e scripts.
+
+Como os tipos não são conferidos ao rodar, muitos erros só aparecem na hora do uso. Em projeto que vai durar, type hints e testes cobrem essa falta, e um ambiente virtual por projeto evita conflito entre versões de bibliotecas.
+
 ## Ambiente
 
 | Comando | O que faz | Quando usar |

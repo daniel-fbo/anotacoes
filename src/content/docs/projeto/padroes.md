@@ -3,7 +3,9 @@ title: Padrões e SOLID
 description: SOLID, injeção de dependência, Factory, Builder, Strategy, Observer, Adapter.
 ---
 
-Padrão é nome para uma solução conhecida. Parta do problema; padrão sem problema é só código a mais.
+Padrões de projeto são soluções conhecidas para problemas que se repetem em código orientado a objetos. SOLID são cinco princípios por trás delas. O propósito de tudo é um só: que o código aceite mudança sem quebrar, separando o que muda do que fica igual.
+
+Servem também de vocabulário: "usa um Strategy aqui" resume uma conversa inteira. O risco é aplicar sem precisar, porque padrão sem problema é só código a mais. Por isso, parta da situação:
 
 | Situação | O que fazer | Exemplo |
 | --- | --- | --- |

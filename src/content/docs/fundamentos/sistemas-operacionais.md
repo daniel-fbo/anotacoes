@@ -3,6 +3,10 @@ title: Sistemas operacionais
 description: Terminal Linux, processos e threads, concorrência, memória, permissões, variáveis de ambiente.
 ---
 
+O sistema operacional existe para que vários programas dividam a mesma máquina sem se atrapalhar. É ele que decide quem usa o processador, quanta memória cada um recebe, quem pode abrir qual arquivo e o que acontece quando dois programas querem a mesma coisa.
+
+Você esbarra nele sempre que algo funciona na sua máquina e falha no servidor: porta ocupada, permissão negada, memória no fim, variável que não chegou. Saber o básico transforma esses erros em minutos de trabalho, e containers são feitos exatamente dessas peças.
+
 ## Terminal Linux
 
 Quase todo servidor é um Linux sem tela. O terminal junta programas pequenos: a saída de um vira a entrada do outro.

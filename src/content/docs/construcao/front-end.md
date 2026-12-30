@@ -3,7 +3,9 @@ title: Front-end
 description: HTML, CSS, flexbox e grid, responsividade, DOM, fetch, componentes, estado.
 ---
 
-HTML diz **o que é**, CSS diz **como aparece**, JavaScript diz **o que acontece**. Resolva na primeira camada que der conta.
+Front-end é a parte que roda no navegador de quem usa. São três linguagens com papéis separados: HTML diz **o que é**, CSS diz **como aparece** e JavaScript diz **o que acontece**.
+
+Você não controla o ambiente: a tela pode ter 360 ou 2.560 pixels, a rede pode cair e a pessoa pode não usar mouse. Quanto mais se resolve nas primeiras camadas, menos quebra. Um `<button>` já traz foco e teclado, que uma `<div>` precisaria imitar.
 
 ## HTML
 

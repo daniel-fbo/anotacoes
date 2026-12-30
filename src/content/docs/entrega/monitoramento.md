@@ -3,7 +3,9 @@ title: Logs e monitoramento
 description: Níveis de log, métricas, alertas, health check, o que fazer quando cai.
 ---
 
-Log conta **o que aconteceu**; métrica mostra **quanto e com que frequência**; alerta avisa **que alguém precisa agir**.
+Monitorar é saber como o sistema está sem precisar entrar nele. Log conta **o que aconteceu**, métrica mostra **quanto e com que frequência**, e alerta avisa **que alguém precisa agir**.
+
+Em produção não dá para parar o programa e olhar: o que não foi registrado se perdeu. Sem isso, quem avisa da queda é o cliente, e a investigação vira adivinhação. O básico leva uma tarde e deve entrar junto com a primeira publicação.
 
 ## Níveis de log
 

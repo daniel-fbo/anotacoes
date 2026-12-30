@@ -3,6 +3,10 @@ title: Design de APIs
 description: REST, rotas, status, paginação, versionamento, erros, OpenAPI.
 ---
 
+Uma API é o contrato pelo qual outros programas usam o seu: que endereços existem, o que mandar e o que volta. Quem usa não vê o código, só o contrato, e por isso ele precisa ser previsível.
+
+Depois que alguém depende dela, mudar fica caro: um campo renomeado derruba o aplicativo de outra pessoa. Meia hora escolhendo rotas, erros e paginação antes de programar evita meses mantendo duas versões.
+
 ## REST
 
 A URL diz **qual recurso**; o método HTTP diz **o que fazer** com ele. Quem conhece uma API assim já sabe usar metade da sua.

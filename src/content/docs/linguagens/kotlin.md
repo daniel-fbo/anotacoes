@@ -3,6 +3,10 @@ title: Kotlin
 description: Null safety, data classes, funções de extensão, coleções, coroutines.
 ---
 
+Kotlin roda na JVM e usa qualquer biblioteca Java, com menos código e mais segurança: o compilador obriga a tratar o que pode ser nulo. É a linguagem recomendada pelo Google para Android e funciona bem com Spring.
+
+Dá para adotar aos poucos, arquivo por arquivo, em um projeto Java. O que mais muda no dia a dia é lidar com nulos sem susto e escrever código assíncrono que se lê como se fosse comum, com as corrotinas.
+
 ## Sintaxe
 
 | Sintaxe | O que faz | Quando usar |

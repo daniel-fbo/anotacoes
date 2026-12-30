@@ -3,6 +3,10 @@ title: Redes
 description: HTTP, métodos e status, TCP e UDP, IP e portas, DNS, TLS, WebSocket, erros de conexão.
 ---
 
+Quase todo software de hoje são programas conversando: o navegador com a API, a API com o banco, um serviço com outro. As regras de rede existem para a mensagem chegar ao lugar certo, inteira e em segredo, em etapas: achar a máquina, abrir a conexão, proteger e só então conversar.
+
+Mensagens atrasam e às vezes se perdem no caminho, e o seu código precisa contar com isso. Conhecer as etapas também diz onde procurar quando "não conecta":
+
 <figura nome="url" />
 
 ## HTTP

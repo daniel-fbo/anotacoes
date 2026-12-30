@@ -3,6 +3,10 @@ title: TypeScript
 description: Tipos e interfaces, generics, narrowing, promises, módulos, array methods.
 ---
 
+TypeScript é JavaScript com tipos. O propósito é achar erros antes de rodar: os tipos são conferidos no editor e somem na compilação. Serve para o front-end e, com o Node, também para o servidor.
+
+Um campo com nome trocado aparece no editor, e não na tela do usuário. Os tipos só valem dentro do seu código, porém. O que chega de uma API é uma promessa, e precisa ser conferido.
+
 ## Comandos
 
 | Comando | O que faz | Quando usar |

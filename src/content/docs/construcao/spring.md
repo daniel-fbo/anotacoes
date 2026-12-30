@@ -2,6 +2,10 @@
 title: Spring
 ---
 
+Spring é o framework mais usado em back-end Java e também funciona com Kotlin. O propósito é você escrever só a regra de negócio: ele cria e liga os objetos da aplicação por você, e o Spring Boot já traz servidor, banco, validação e segurança prontos para usar.
+
+Quase tudo é feito com anotações, o que parece mágica no começo. Ajuda lembrar que cada uma só pede ao framework algo que você faria à mão: criar um objeto, abrir uma transação, ler um JSON.
+
 ## Injeção de dependência
 
 | Anotação | O que faz | Quando usar |

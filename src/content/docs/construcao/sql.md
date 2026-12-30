@@ -2,6 +2,10 @@
 title: SQL
 ---
 
+SQL é a linguagem dos bancos relacionais: serve para buscar, gravar e mudar dados e para criar as tabelas. Você descreve **o que** quer, e o banco decide como buscar: quais índices usar, em que ordem juntar as tabelas.
+
+Ela é quase igual em todos os bancos e pouco muda com os anos, então o que se aprende dura. Mesmo com um ORM gerando as consultas, é preciso ler SQL para entender por que uma tela ficou lenta ou por que um total veio dobrado.
+
 ## Consultas
 
 | Sintaxe | O que faz | Quando usar |

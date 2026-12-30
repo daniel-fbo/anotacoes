@@ -3,6 +3,10 @@ title: Banco de dados
 description: Escolha do banco, índices, transações, mudar a estrutura sem parar.
 ---
 
+O banco guarda o que não pode se perder e responde perguntas sobre isso, mesmo com muita gente lendo e gravando ao mesmo tempo. Fazer o mesmo com arquivos obrigaria você a resolver sozinho concorrência, busca e queda de energia.
+
+É também onde a lentidão costuma aparecer primeiro, quando os dados crescem. Três ideias resolvem a maior parte dos casos: escolher o banco certo, criar os índices que as consultas pedem e usar transações onde duas mudanças só valem juntas.
+
 ## Escolher o banco
 
 | Opção | Quando usar | Prós | Contras |

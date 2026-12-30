@@ -3,7 +3,9 @@ title: Testes
 description: Unitários, integração, ponta a ponta, mocks, cobertura, o que testar, TDD.
 ---
 
-Teste serve para mudar o código sem medo. Se ele quebra a cada refatoração, está conferindo **como** foi feito, e não **o que** foi feito.
+Teste automatizado é código que usa o seu código e confere o resultado. Escreve-se uma vez e roda a cada mudança, em segundos, sem ninguém clicar em nada.
+
+O maior ganho não é achar erro novo, é poder mudar o que já existe sem medo de quebrar. Para isso, ele deve conferir **o que** o código faz, e não **como**: teste que falha a cada refatoração só atrapalha. Há três alturas, e a base é a mais larga:
 
 <figura nome="piramide" />
 

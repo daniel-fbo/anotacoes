@@ -2,6 +2,10 @@
 title: Flyway
 ---
 
+Flyway guarda as mudanças na estrutura do banco em arquivos SQL numerados, no mesmo repositório do código, e aplica em cada banco só as que ainda faltam. É para o banco o que o Git é para o código.
+
+Sem isso, alguém sempre esquece um `ALTER TABLE` feito à mão, e a sua máquina, a do colega e a produção ficam diferentes. Com ele, um banco vazio chega ao estado atual com um comando.
+
 ## Comandos
 
 | Comando | O que faz | Quando usar |

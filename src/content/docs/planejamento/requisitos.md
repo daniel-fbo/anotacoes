@@ -3,7 +3,9 @@ title: Requisitos
 description: Funcionais e não funcionais, histórias de usuário, critérios de aceitação, casos de uso, priorização.
 ---
 
-Requisito errado é o erro mais caro: o código fica ótimo e ninguém usa. Antes de começar, tenha resposta para estas perguntas.
+Requisitos dizem o que o sistema precisa fazer e em que condições, combinado com quem vai usar ou pagar. São a ponte entre "preciso vender pela internet" e uma lista do que construir.
+
+É onde o erro sai mais caro: o código pode ficar ótimo e não servir para ninguém. Não precisa virar um documento de cem páginas. Precisa responder a estas perguntas antes do primeiro commit:
 
 | Pergunta | Por quê |
 | --- | --- |

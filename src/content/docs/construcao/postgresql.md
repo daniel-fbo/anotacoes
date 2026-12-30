@@ -2,6 +2,10 @@
 title: PostgreSQL
 ---
 
+PostgreSQL é um banco relacional livre, conhecido por ser confiável e por fazer muita coisa além de tabelas: JSON, busca textual, filas, dados geográficos. Para a maioria dos projetos, é a escolha segura.
+
+Aqui está o que é próprio dele: o terminal `psql`, os tipos, os índices e o que olhar quando algo fica lento. A linguagem em si está em [SQL](/anotacoes/construcao/sql/).
+
 ## psql
 
 | Comando | O que faz | Quando usar |

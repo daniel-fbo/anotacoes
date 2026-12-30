@@ -3,6 +3,10 @@ title: Revisão de código
 description: Checklist, pull requests, como comentar, como receber comentários.
 ---
 
+Revisão de código é outra pessoa ler a mudança antes de ela entrar na `main`. Acha erros que o autor não vê mais, de tanto olhar, e faz com que pelo menos duas pessoas conheçam cada parte do sistema.
+
+É também uma conversa, e o tom conta tanto quanto o conteúdo. Funciona bem quando as mudanças são pequenas, a resposta vem rápido e o comentário traz um motivo. Sozinho no projeto? Reler o próprio diff no dia seguinte já ajuda.
+
 ## Checklist
 
 Nesta ordem: não adianta discutir nome de variável se a ideia está errada. Formatação é trabalho da ferramenta, não da pessoa.

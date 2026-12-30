@@ -3,7 +3,9 @@ title: Modelagem de dados
 description: Diagrama ER, chaves, relacionamentos, normalização, decisões comuns.
 ---
 
-O código muda toda semana; os dados ficam por anos. Vale gastar uma hora aqui antes da primeira tabela.
+Modelar é decidir quais tabelas existem, o que cada uma guarda e como se ligam. É a tradução do mundo real para o banco: cliente, pedido e produto viram tabelas, e "o cliente faz pedidos" vira uma ligação entre elas.
+
+O código muda toda semana; os dados ficam por anos. Um bom modelo impede erros que nenhum código conseguiria evitar, e um ruim obriga todo o resto a dar voltas. Vale gastar uma hora aqui antes da primeira tabela.
 
 ## Diagrama ER
 

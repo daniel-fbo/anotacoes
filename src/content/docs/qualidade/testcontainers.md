@@ -2,6 +2,10 @@
 title: Testcontainers
 ---
 
+Testcontainers sobe serviços de verdade em containers durante os testes e apaga tudo no fim. O teste fala com um PostgreSQL real, igual ao da produção, sem nada instalado além do Docker.
+
+Resolve o teste que passa no banco em memória e falha no ar, por diferença de SQL ou de tipos. Custa alguns segundos para subir, então fica para os testes de integração. Os exemplos são em Java, com JUnit e Spring.
+
 ## Anotações
 
 | Anotação | O que faz | Quando usar |

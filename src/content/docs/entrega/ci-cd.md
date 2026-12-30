@@ -3,7 +3,9 @@ title: CI/CD
 description: Pipeline, GitHub Actions, deploy, rollback.
 ---
 
-CI confere todo push com build e testes. CD leva o que passou até a produção. A ideia é publicar ser tão comum que ninguém precise se preparar.
+CI, integração contínua, é conferir todo push com build e testes automáticos. CD, entrega contínua, é levar o que passou até a produção, também de forma automática. Juntas, formam o caminho do seu commit até o usuário.
+
+A ideia é que publicar seja tão comum que ninguém precise se preparar. Mudança pequena e frequente é fácil de conferir e de desfazer; a que junta três meses de trabalho, não.
 
 ## Pipeline
 

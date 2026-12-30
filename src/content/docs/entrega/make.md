@@ -2,6 +2,10 @@
 title: Make
 ---
 
+Make executa comandos a partir de um arquivo, o `Makefile`, que diz o que depende do quê. Ele compara as datas dos arquivos e refaz só o que mudou, o que poupa muito tempo em projetos C e C++.
+
+Também serve como lista de atalhos em qualquer linguagem: `make testes`, `make subir`. Já vem em quase todo Linux. O tropeço clássico é que as receitas começam com **tab**, e não com espaços.
+
 ## Comandos
 
 | Comando | O que faz | Quando usar |

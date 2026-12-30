@@ -2,6 +2,10 @@
 title: Flask
 ---
 
+Flask é um framework Python mínimo: cuida das rotas, das requisições e dos templates HTML, e deixa o resto para você escolher. Uma aplicação inteira cabe em um arquivo.
+
+Serve bem para sites pequenos, páginas geradas no servidor e protótipos. Como não impõe organização, o projeto que cresce precisa que você crie uma: é o papel dos blueprints e da função `create_app`.
+
 ## Comandos
 
 | Comando | O que faz | Quando usar |

@@ -3,6 +3,10 @@ title: Git
 description: Dia a dia, branches, merge e rebase, conflitos, desfazer mudanças, padrão de commits.
 ---
 
+Git guarda a história do projeto: quem mudou o quê, quando e por quê. Cada commit é uma foto completa a que dá para voltar, e as branches permitem trabalhar em algo novo sem atrapalhar o que já funciona.
+
+Quase todo susto com Git tem volta, porque o que foi commitado raramente se perde. O perigo está em dois lugares: mudança que ainda não virou commit e história já enviada que alguém reescreve. A página marca os dois.
+
 ## Integrar branches
 
 <figura nome="ramos" />

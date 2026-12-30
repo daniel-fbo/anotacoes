@@ -3,6 +3,10 @@ title: UX e interfaces
 description: Fluxos, wireframes, heurísticas de Nielsen, acessibilidade.
 ---
 
+UX é a experiência de quem usa o sistema; a interface é a parte que se vê e toca. O propósito das duas é a pessoa conseguir o que veio fazer sem precisar pensar na tela. Uma tela bonita que ninguém entende tem boa aparência e UX ruim.
+
+Isso não é só trabalho de designer. É quem programa que decide o que aparece enquanto carrega, o texto do erro e se dá para usar o teclado. Algumas regras simples já evitam a maioria dos problemas, e testar no papel custa muito menos que refazer a tela.
+
 ## Fluxos
 
 Antes das telas, desenhe o caminho da pessoa até o objetivo. Cada passo é uma chance de desistir: corte o que puder.

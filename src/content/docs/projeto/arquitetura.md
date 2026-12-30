@@ -3,7 +3,9 @@ title: Arquitetura
 description: Camadas, MVC, hexagonal, monólito e microsserviços, cache, filas.
 ---
 
-Arquitetura são as decisões caras de mudar depois. Comece pelo simples e mude quando doer: um problema real mostra melhor o caminho do que uma previsão.
+Arquitetura é como o sistema se divide em partes e quem pode falar com quem. Na prática, são as decisões caras de mudar depois: onde ficam as regras, quantos serviços existem, o que é feito na hora e o que vai para uma fila.
+
+O propósito é poder mudar uma parte sem quebrar as outras. Nenhuma serve para tudo: a boa é a que cabe no problema e no time de hoje. Comece pelo simples e mude quando doer: um problema real orienta melhor que uma previsão.
 
 ## Camadas
 

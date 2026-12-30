@@ -3,6 +3,10 @@ title: C++
 description: STL, referências, classes, RAII, smart pointers, templates.
 ---
 
+C++ parte do C e acrescenta classes, tipos genéricos e uma biblioteca com estruturas e algoritmos prontos, sem perder velocidade. Serve para o que precisa de desempenho: jogos, navegadores, sistemas embarcados e programação competitiva.
+
+A linguagem é enorme e guarda décadas de jeitos antigos de fazer cada coisa. A parte moderna é bem mais segura: `vector` no lugar de `malloc`, ponteiros inteligentes no lugar de `delete`.
+
 ## Compilar
 
 | Comando | O que faz | Quando usar |

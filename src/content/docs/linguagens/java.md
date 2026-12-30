@@ -3,6 +3,10 @@ title: Java
 description: POO, coleções, generics, exceções, streams, Optional, threads.
 ---
 
+Java foi feita para o mesmo programa rodar em qualquer sistema. É orientada a objetos, com tipos verificados na compilação, e roda sobre a JVM: o `.jar` funciona onde houver Java instalado. A memória é liberada sozinha, pelo coletor de lixo.
+
+É muito usada em sistemas de empresas, que são grandes e vivem muitos anos. Os tipos e as ferramentas ajudam a mudar código escrito por outra pessoa sem medo. As versões recentes, com `record`, `switch` e streams, cortaram boa parte do texto repetitivo.
+
 ## Comandos
 
 | Comando | O que faz | Quando usar |

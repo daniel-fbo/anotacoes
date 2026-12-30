@@ -2,6 +2,10 @@
 title: Gradle
 ---
 
+Gradle faz o mesmo que o Maven, mas o arquivo de build é um programa, em Kotlin ou Groovy. É o padrão no Android e comum em projetos Kotlin.
+
+Ganha em velocidade, porque guarda o resultado de cada tarefa e só refaz o que mudou, e em liberdade para builds fora do comum. A mesma liberdade é o risco: um arquivo cheio de lógica vira mais um código para manter.
+
 ## Comandos
 
 | Comando | O que faz | Quando usar |

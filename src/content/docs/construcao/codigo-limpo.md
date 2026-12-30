@@ -3,7 +3,9 @@ title: Código limpo e refatoração
 description: Nomes, funções pequenas, duplicação, code smells, tratamento de erros, comentários.
 ---
 
-Código é lido muito mais vezes do que escrito. Limpo é o que a próxima pessoa entende sem perguntar, e essa pessoa costuma ser você daqui a três meses.
+Código limpo é o que a próxima pessoa entende sem perguntar, e essa pessoa costuma ser você daqui a três meses. Refatorar é chegar lá aos poucos, melhorando a estrutura sem mudar o que o programa faz.
+
+Importa porque código é lido muito mais vezes do que escrito. Quando cada mudança exige decifrar o que já existe, o projeto vai ficando lento até parar. Nada aqui é lei: são hábitos que, na dúvida, costumam dar certo.
 
 ## Nomes
 

@@ -3,7 +3,9 @@ title: Segurança
 description: Hash de senhas, SQL injection, XSS, CSRF, CORS, JWT, segredos.
 ---
 
-Quase toda falha é a mesma: um dado de fora tratado como se fosse seu. Desconfie na entrada e use as defesas do framework, que já vêm ligadas.
+Segurança é impedir que alguém use o sistema para ver, mudar ou derrubar o que não devia. Não é assunto só de sistema grande: robôs testam qualquer endereço público o dia inteiro, em busca das falhas conhecidas.
+
+Quase todas nascem do mesmo descuido: um dado de fora tratado como se fosse seu. Desconfie na entrada e use as defesas do framework, que em geral já vêm ligadas. O resto da página são as falhas mais comuns e como evitar cada uma.
 
 ## Hash de senhas
 

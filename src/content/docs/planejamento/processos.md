@@ -3,7 +3,9 @@ title: Processos
 description: Scrum, Kanban, XP, estimativas, definição de pronto.
 ---
 
-Processo serve para descobrir cedo que algo está errado. Se uma reunião ou um quadro não ajuda nisso, corte.
+Processo é o combinado sobre como o trabalho anda: quem decide a prioridade, em que tamanho as tarefas são cortadas, quando se mostra o resultado. Scrum, Kanban e XP são três combinados conhecidos.
+
+Todos existem pelo mesmo motivo, que é descobrir cedo que algo está errado, enquanto ainda é barato mudar. Se uma reunião ou um quadro não ajuda nisso, corte.
 
 | Opção | Quando usar | Prós | Contras |
 | --- | --- | --- | --- |

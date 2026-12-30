@@ -2,6 +2,10 @@
 title: FastAPI
 ---
 
+FastAPI é um framework Python para APIs. Você declara os tipos do que entra e do que sai, e ele valida, converte e monta a documentação a partir disso, com uma página de testes pronta em `/docs`.
+
+É uma boa escolha quando o resultado é JSON e quando o resto do projeto já é Python, como em dados e inteligência artificial. Banco, login e migrações ficam por sua conta, com as bibliotecas que preferir.
+
 ## Comandos
 
 | Comando | O que faz | Quando usar |

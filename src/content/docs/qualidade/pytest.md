@@ -2,6 +2,10 @@
 title: Pytest
 ---
 
+Pytest é a ferramenta de testes mais usada em Python. Um teste é uma função que começa com `test_` e usa `assert`; quando falha, ele mostra os valores dos dois lados da comparação.
+
+O que o diferencia são as fixtures: funções que preparam o que o teste precisa, como um banco ou um usuário, e limpam no fim. O teste só pede pelo nome, e o preparo não se repete em cada arquivo.
+
 ## Comandos
 
 | Comando | O que faz | Quando usar |

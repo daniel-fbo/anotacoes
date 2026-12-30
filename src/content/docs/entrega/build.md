@@ -3,7 +3,9 @@ title: Build
 description: Escolha da ferramenta, do código ao artefato, dependências, versões.
 ---
 
-Build é transformar o código em algo que roda, sempre do mesmo jeito, em qualquer máquina. Um comando só, sem passos de cabeça.
+Build é transformar o código em algo que roda: baixar as dependências, compilar, testar e empacotar. A ferramenta de build faz isso com um comando só, sem passos que dependem da memória de alguém.
+
+O objetivo é dar o mesmo resultado em qualquer máquina: a sua, a do colega e a da CI. Quando cada um monta o projeto do seu jeito, surge o "aqui funciona". Cada linguagem tem as suas ferramentas:
 
 | Opção | Quando usar | Prós | Contras |
 | --- | --- | --- | --- |

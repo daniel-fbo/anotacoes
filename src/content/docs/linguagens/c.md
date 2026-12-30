@@ -3,6 +3,10 @@ title: C
 description: Compilar, ponteiros, memória, strings, structs, arquivos, headers.
 ---
 
+C serve para quando é preciso controlar a máquina de perto: você decide onde cada dado fica e quando a memória é devolvida. Sistemas operacionais, bancos de dados e as próprias linguagens de mais alto nível são escritos nela.
+
+Vale aprender mesmo sem usar no trabalho, porque mostra o que as outras escondem. O preço da liberdade é que ela não confere nada por você: um acesso fora do vetor pode passar em silêncio, então compile sempre com os avisos ligados.
+
 ## Compilar
 
 | Comando | O que faz | Quando usar |

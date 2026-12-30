@@ -3,7 +3,9 @@ title: Depuração
 description: Reproduzir o erro, stack trace, breakpoints, logs, sintomas comuns.
 ---
 
-Depurar é testar hipóteses, não mudar linhas até funcionar. Se você não sabe por que parou de falhar, ainda não corrigiu.
+Depurar é descobrir por que o programa faz algo diferente do que você esperava. O propósito é achar a causa, e não só fazer o sintoma sumir. Isso toma boa parte do tempo de quem programa e, por sorte, é uma habilidade que se treina: tem método.
+
+O método é o de um experimento: observar, supor uma causa, testar a suposição. Mudar linhas até funcionar costuma deixar a causa lá. Se você não sabe por que parou de falhar, ainda não corrigiu.
 
 ## Reproduzir o erro
 

@@ -3,6 +3,10 @@ title: Docker
 description: Imagem e contêiner, Dockerfile, Compose, volumes, redes.
 ---
 
+Docker empacota a aplicação com tudo de que ela precisa, do sistema de arquivos às bibliotecas, em uma **imagem**. Ao rodar, a imagem vira um **container**: um processo isolado, que se comporta igual na sua máquina e no servidor.
+
+Também serve para desenvolver: um comando sobe o PostgreSQL na versão certa, sem instalar nada. O container é descartável, e o que precisa durar fica fora dele, em um volume.
+
 ## Imagens
 
 | Comando | O que faz | Quando usar |

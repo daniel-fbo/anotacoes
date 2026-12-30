@@ -3,6 +3,10 @@ title: Back-end
 description: Escolha do framework, validação, autenticação, autorização, roteiro de um endpoint.
 ---
 
+Back-end é a parte que roda no servidor: recebe os pedidos do front-end, aplica as regras, guarda os dados e responde. É o único lugar em que dá para confiar no resultado, porque o usuário não tem acesso a ele.
+
+Por isso ficam aqui as decisões que não podem ser burladas: quem é a pessoa, o que ela pode fazer e se o dado é válido. O framework cuida do HTTP, e o seu trabalho é a regra de negócio e essas conferências.
+
 ## Escolher o framework
 
 | Opção | Quando usar | Prós | Contras |
