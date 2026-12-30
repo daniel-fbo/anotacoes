@@ -42,7 +42,7 @@ html {
   --titulo: "Dela Gothic One", var(--sl-font), system-ui, sans-serif;
   --sl-nav-height: calc(var(--linha) + var(--friso));
   --sl-content-width: 58rem;
-  --sl-sidebar-width: 14.5rem;
+  --sl-sidebar-width: 13rem;
   --sl-line-height: 1.6;
 
   /* Escala: tabela um passo abaixo do texto; títulos bem separados entre si. */
@@ -409,6 +409,14 @@ header button[data-open-modal] > kbd {
   }
   .figura figcaption {
     padding-inline: 0.6rem;
+  }
+}
+
+/* Menu estreito: pouca margem dos lados, para os nomes caberem em uma linha. */
+@media (min-width: 50rem) {
+  .sidebar-pane {
+    --sl-sidebar-pad-x: 0.5rem;
+    scrollbar-width: thin;
   }
 }
 

@@ -1,5 +1,7 @@
 ---
 title: Código limpo e refatoração
+sidebar:
+  label: Código limpo
 description: Nomes, funções pequenas, duplicação, code smells, tratamento de erros, comentários.
 ---
 
