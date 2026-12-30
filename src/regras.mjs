@@ -1,17 +1,34 @@
-// Regras de formato das anotações. Devolve a lista de problemas de uma página.
+// Regras de formato das anotações: o que mantém as páginas leves. Devolve a
+// lista de problemas de uma página.
 import { categorias } from "./categorias.mjs";
 import { lerTabelas } from "./notas.mjs";
 
+/** Caracteres por célula e por parágrafo; linhas por bloco de código. */
 export const LIMITE = 180;
+export const PARAGRAFO = 320;
+export const CODIGO = 24;
 /** Colunas permitidas depois da primeira, que é livre. */
 export const COLUNAS = [
   "O que faz",
   "O que é",
   "Quando usar",
+  "Exemplo",
+  "O que fazer",
+  "Prefira",
+  "Por quê",
   "Prós",
   "Contras",
   "Onde aparece",
 ];
+export const conhecidas = new Set([
+  "glossario",
+  ...categorias.flatMap((c) =>
+    c.topicos.flatMap(({ id, ferramentas }) => [id, ...ferramentas]),
+  ),
+]);
+const topicos = new Set(
+  categorias.flatMap((c) => c.topicos.map(({ id }) => id)),
+);
 const ordem = new Intl.Collator("pt-BR", { sensitivity: "base" });
 /** Texto visível: sem crases, negrito e endereço dos links. @param {string} c */
 const visivel = (c) =>
@@ -21,11 +38,39 @@ const visivel = (c) =>
 export function problemas(caminho, texto) {
   /** @type {string[]} */
   const lista = [];
-  const pasta = caminho.includes("/") ? caminho.split("/")[0] : "";
-  if (pasta && !categorias.some((c) => c.id === pasta))
-    lista.push(`${caminho}: a pasta "${pasta}" não está em categorias.mjs`);
-  if (!/^---\n(?:.*\n)*?title: \S.*\n(?:.*\n)*?---\n/.test(texto))
+  const id = caminho.replace(/\.md$/, "");
+  const frente = /^---\n([\s\S]*?)\n---\n/.exec(texto)?.[1] ?? "";
+  if (!conhecidas.has(id)) lista.push(`${caminho}: não está em categorias.mjs`);
+  if (!/^title: \S/m.test(frente))
     lista.push(`${caminho}: falta "title" no frontmatter`);
+  // O início mostra a descrição de cada tópico.
+  if (topicos.has(id) && !/^description: \S/m.test(frente))
+    lista.push(`${caminho}: falta "description" no frontmatter`);
+
+  let cerca = 0;
+  let seguidos = 0;
+  texto.split("\n").forEach((l, i) => {
+    const aqui = `${caminho}:${i + 1}`;
+    if (l.startsWith("```")) {
+      if (cerca && i - cerca > CODIGO)
+        lista.push(
+          `${aqui}: código com ${i - cerca} linhas (máximo ${CODIGO})`,
+        );
+      cerca = cerca ? 0 : i + 1;
+      seguidos = 0;
+    } else if (!cerca && l.trim()) {
+      // Texto corrido começa com letra, negrito, código, link ou aspas.
+      if (/^(?:[\p{L}\d`["“]|\*\*)/u.test(l) && !/^\d+\. /.test(l)) {
+        const n = visivel(l).length;
+        if (n > PARAGRAFO)
+          lista.push(
+            `${aqui}: parágrafo com ${n} caracteres (máximo ${PARAGRAFO})`,
+          );
+        if (++seguidos === 3)
+          lista.push(`${aqui}: três parágrafos seguidos; use tabela ou figura`);
+      } else seguidos = 0;
+    }
+  });
 
   for (const t of lerTabelas(texto)) {
     const onde = `${caminho}:${t.linha}`;

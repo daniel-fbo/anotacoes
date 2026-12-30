@@ -36,17 +36,44 @@ test("conta só as linhas com algo além da primeira coluna", () => {
   assert.deepEqual(contar(pagina("")), { feitas: 0, total: 0 });
 });
 
+/** Tópico precisa de descrição, que o início mostra. */
+const descrita = (...p) =>
+  pagina(...p).replace("title: X", "title: X\ndescription: Y");
+
 test("página correta não tem problemas", () => {
-  assert.deepEqual(problemas("build/x.md", pagina("| `a` | faz | |")), []);
+  assert.deepEqual(
+    problemas("entrega/git.md", descrita("| `a` | faz | |")),
+    [],
+  );
 });
 
+const F = "construcao/sql.md";
 const casos = [
-  ["pasta desconhecida", "outra/x.md", pagina("| `a` | b | c |"), /outra/],
-  ["sem título", "x.md", "## Oi\n", /title/],
-  ["célula a mais", "x.md", pagina("| `a` | b | c | d |"), /4 células/],
-  ["repetida", "x.md", pagina("| `a` | b | |\n| `A` | c | |"), /repetido/],
-  ["longa", "x.md", pagina(`| \`a\` | ${"b".repeat(181)} | |`), /181/],
-  ["coluna", "x.md", pagina("| a | b |", "| T | Dica |"), /"Dica"/],
+  ["página fora do menu", "outra/x.md", pagina("| `a` | b | c |"), /outra/],
+  [
+    "tópico sem descrição",
+    "entrega/git.md",
+    pagina("| `a` | b | c |"),
+    /descr/,
+  ],
+  ["sem título", F, "## Oi\n", /title/],
+  ["célula a mais", F, pagina("| `a` | b | c | d |"), /4 células/],
+  ["repetida", F, pagina("| `a` | b | |\n| `A` | c | |"), /repetido/],
+  ["longa", F, pagina(`| \`a\` | ${"b".repeat(181)} | |`), /181/],
+  ["coluna", F, pagina("| a | b |", "| T | Dica |"), /"Dica"/],
+  ["parágrafo longo", F, pagina("") + "b".repeat(321), /321 caracteres/],
+  [
+    "texto demais",
+    F,
+    pagina("") + "Um.\n\nDois.\n\nTrês.\n",
+    /três parágrafos/,
+  ],
+  [
+    "código longo",
+    F,
+    pagina("") + "```\n" + "a\n".repeat(25) + "```\n",
+    /25 linhas/,
+  ],
   [
     "ordem do glossário",
     "glossario.md",

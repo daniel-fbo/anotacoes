@@ -12,10 +12,11 @@
     "mapa": "node scripts/mapa.mjs",
     "validar": "node scripts/validar.mjs",
     "teste": "node --test testes/*.test.mjs",
+    "links": "node scripts/links.mjs",
     "tipos": "astro check",
     "formatar": "prettier --write .",
     "formato": "prettier --check .",
-    "verificar": "npm run validar && npm run teste && npm run formato && npm run tipos && npm run build"
+    "verificar": "npm run validar && npm run teste && npm run formato && npm run tipos && npm run build && npm run links"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
