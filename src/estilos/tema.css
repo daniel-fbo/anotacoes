@@ -113,7 +113,7 @@ header.header {
   height: var(--linha);
 }
 /* Um pouco acima do meio, para se afastar da cidade. */
-.cabecalho .title-wrapper {
+.cabecalho :is(.title-wrapper, .right-group) {
   translate: 0 -0.3rem;
 }
 .marca {
