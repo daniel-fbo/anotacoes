@@ -58,12 +58,4 @@ title: Pytest
 | `pytest.approx` | Compara com tolerância. | Números de ponto flutuante: `0.1 + 0.2 == approx(0.3)`. |
 | `pytest.warns` | Verifica se o bloco emite um aviso. | Testar uma depreciação. |
 
-## Conceitos
-
-| Conceito | O que é | Quando usar |
-| --- | --- | --- |
-| Teste unitário | Testa uma parte isolada, sem banco nem rede. | Regras e cálculos: rápido, em grande quantidade. |
-| Teste de integração | Testa partes reais juntas. | Consultas ao banco, rotas da API. |
-| Mock | Objeto falso que registra como foi chamado. | Verificar uma interação, como "enviou um e-mail". |
-| Stub | Objeto falso que só devolve respostas prontas. | Simular a resposta de um serviço externo. |
-| Cobertura | Porcentagem do código executada pelos testes. | Achar lacunas. Não prova que os testes são bons. |
+Tipos de teste, mocks e cobertura: [Testes](/anotacoes/qualidade/testes/).

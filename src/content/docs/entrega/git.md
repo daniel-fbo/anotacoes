@@ -1,8 +1,11 @@
 ---
 title: Git
+description: Dia a dia, branches, merge e rebase, conflitos, desfazer mudanças, padrão de commits.
 ---
 
 ## Integrar branches
+
+<figura nome="ramos" />
 
 | Opção | Quando usar | Prós | Contras |
 | --- | --- | --- | --- |
@@ -111,6 +114,21 @@ git push --force-with-lease   # a história mudou, então o push normal falha
 | --- | --- | --- |
 | `git tag -a <tag>` | Cria uma tag com autor, data e mensagem. | Marcar uma versão, como `v1.2.0`. |
 | `git push origin <tag>` | Envia a tag; o push comum não envia. | Publicar a versão ou disparar um deploy por tag. |
+
+## Padrão de commits
+
+`tipo: descrição`, em minúsculas e curta, completando "este commit...". Um assunto por commit: se precisou de "e", são dois.
+
+| Tipo | O que é | Exemplo |
+| --- | --- | --- |
+| `feat` | Funcionalidade nova. | `feat: permite cancelar pedido` |
+| `fix` | Correção de erro. | `fix: soma o frete no total do pedido` |
+| `test` | Criação ou ajuste de testes. | `test: cobre pedido sem itens` |
+| `doc` | Documentação. | `doc: explica como subir o banco` |
+| `infra` | Docker, CI, deploy e estrutura do projeto. | `infra: publica a imagem na tag` |
+| `chore` | Manutenção, dependências e refatoração. | `chore: atualiza o spring boot` |
+
+A branch segue o mesmo tipo: `feat/cancelar-pedido`. No Conventional Commits, usado em muitos projetos, os nomes mudam um pouco: `docs`, `refactor`, `ci`, `build`, e `feat!` para o que quebra.
 
 ## Conceitos
 

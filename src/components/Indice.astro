@@ -1,35 +1,33 @@
 ---
-// Início: uma lista por categoria, com as páginas e quantas linhas já têm nota.
+// Início: as fases na ordem do trabalho, com o que há em cada tópico.
 import { getCollection } from "astro:content";
 import { categorias } from "../categorias.mjs";
-import { contar } from "../notas.mjs";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const ordem = new Intl.Collator("pt-BR");
-const paginas = (await getCollection("docs"))
-  .map(({ id, body, data }) => ({
-    id,
-    titulo: data.title,
-    ...contar(body ?? ""),
-  }))
-  .sort((a, b) => ordem.compare(a.titulo, b.titulo));
+const paginas = new Map(
+  (await getCollection("docs")).map(({ id, data }) => [id, data]),
+);
 ---
 
 <div class="indice not-content">
-  {categorias.map(({ id, nome }) => (
+  {categorias.map(({ nome, resumo, topicos }) => (
     <section>
       <h2>{nome}</h2>
+      <p>{resumo}</p>
       <ul>
-        {paginas
-          .filter((p) => p.id.startsWith(`${id}/`))
-          .map((p) => (
-            <li>
-              <a href={`${base}/${p.id}/`}>{p.titulo}</a>
-              <span title="notas">
-                {p.feitas === p.total ? p.total : `${p.feitas}/${p.total}`}
+        {topicos.map(({ id, ferramentas }) => (
+          <li>
+            <a href={`${base}/${id}/`}>{paginas.get(id)?.title}</a>
+            <small>{paginas.get(id)?.description}</small>
+            {ferramentas.length > 0 && (
+              <span>
+                {ferramentas.map((f) => (
+                  <a href={`${base}/${f}/`}>{paginas.get(f)?.title}</a>
+                ))}
               </span>
-            </li>
-          ))}
+            )}
+          </li>
+        ))}
       </ul>
     </section>
   ))}

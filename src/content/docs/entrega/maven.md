@@ -87,13 +87,6 @@ Chamar uma fase executa todas as anteriores **do mesmo ciclo**. `mvn package` j�
 | `<profiles>` | Conjuntos de configuração ativados com `-P`. | Etapa opcional, como testes lentos só na CI. |
 | `<modules>` | Lista os subprojetos. | Projeto com vários módulos. |
 
-## Escolhas
-
-| Opção | Quando usar | Prós | Contras |
-| --- | --- | --- | --- |
-| Maven | Back-end Java comum, equipe variada. | Convenção rígida: todo projeto tem a mesma cara. | XML longo; difícil fugir do padrão. |
-| Gradle | Android, muitos módulos ou build sob medida. | Mais rápido, com cache e build incremental. | Build é código: mais liberdade para complicar. |
-
 ## Conceitos
 
 | Conceito | O que é | Quando usar |

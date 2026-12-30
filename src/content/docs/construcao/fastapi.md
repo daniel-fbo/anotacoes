@@ -77,8 +77,6 @@ title: FastAPI
 | --- | --- | --- | --- |
 | `async def` | As bibliotecas usadas aceitam `await`. | Muitas esperas ao mesmo tempo com poucos recursos. | Uma chamada bloqueante trava todas as requisições. |
 | `def` | Biblioteca síncrona, como o SQLAlchemy sem o modo assíncrono. | Roda em outra thread, sem travar as demais. | Limitado pelo número de threads. |
-| FastAPI | API com JSON e tipos. | Validação e documentação automáticas. | Menos pronto para páginas HTML. |
-| Flask | Site pequeno com templates. | Simples e com muitas extensões. | Validação e documentação por sua conta. |
 
 ## Conceitos
 

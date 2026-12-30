@@ -1,5 +1,6 @@
 ---
 title: Docker
+description: Imagem e contêiner, Dockerfile, Compose, volumes, redes.
 ---
 
 ## Imagens
@@ -62,6 +63,64 @@ title: Docker
 | `CMD` | Comando padrão, ou argumentos do `ENTRYPOINT`; o `docker run` pode trocar. | Definir como a aplicação sobe. Use a forma `["java", "-jar", "app.jar"]`. |
 | `HEALTHCHECK` | Testa de tempos em tempos se o container está saudável. | Outro serviço precisa esperar este (`condition: service_healthy`). |
 
+## Exemplo
+
+Dois estágios: o primeiro compila, o segundo só recebe o `.jar`. As dependências vêm antes do código para ficarem em cache.
+
+```dockerfile
+FROM eclipse-temurin:21-jdk AS build
+WORKDIR /app
+COPY .mvn .mvn
+COPY mvnw pom.xml ./
+RUN ./mvnw dependency:go-offline
+COPY src src
+RUN ./mvnw package -DskipTests
+
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+USER 1000
+CMD ["java", "-jar", "app.jar"]
+```
+
+```yaml
+services:
+  api:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/loja
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${DB_SENHA}
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: loja
+      POSTGRES_PASSWORD: ${DB_SENHA}
+    volumes: ["dados:/var/lib/postgresql"]
+    healthcheck:
+      test: pg_isready -U postgres
+      interval: 5s
+volumes:
+  dados:
+```
+
+Crie também um `.dockerignore` com `target`, `node_modules`, `.git` e `.env`.
+
+## Redes
+
+<figura nome="docker" />
+
+| Situação | O que fazer | Por quê |
+| --- | --- | --- |
+| Um serviço chama outro | Use o nome do serviço: `db:5432`. | O Compose cria a rede e o DNS dela. |
+| `localhost` não funciona dentro do container | Troque pelo nome do serviço. | Ali, `localhost` é o próprio container. |
+| Acessar algo da sua máquina | `host.docker.internal`; no Linux, exige `extra_hosts`. | A máquina não está na rede do Compose. |
+| Banco que só a API usa | Não publique a porta. | Dentro da rede ela já é acessível. |
+| Subiu, mas não responde de fora | A aplicação precisa escutar em `0.0.0.0`. | Em `127.0.0.1`, só o próprio container acessa. |
+
 ## Escolhas
 
 | Opção | Quando usar | Prós | Contras |
@@ -80,5 +139,4 @@ title: Docker
 | Container | Processo isolado criado de uma imagem. | Trate como descartável: dados ficam em volume. |
 | Camada | Resultado de uma instrução, guardado em cache. | Ponha o que muda pouco no começo do `Dockerfile`. |
 | Multi-stage build | Vários `FROM`: um compila, o outro só recebe o resultado. | Imagem final pequena, sem Maven nem código-fonte. |
-| Rede bridge | Rede interna em que os containers se falam. | No Compose, use o nome do serviço como host: `db:5432`, não `localhost`. |
 | Registry | Servidor de imagens. | Docker Hub, GitHub Container Registry (`ghcr.io`). |

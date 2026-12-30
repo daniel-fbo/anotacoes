@@ -33,6 +33,8 @@ Ordem em que o banco avalia: `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, `O
 
 ## Junções
 
+<figura nome="joins" />
+
 | Junção | Quando usar | Prós | Contras |
 | --- | --- | --- | --- |
 | `INNER JOIN` | Só interessam os que têm par. | Direta e rápida. | Descarta em silêncio quem não tem par. |
@@ -71,6 +73,8 @@ Ordem em que o banco avalia: `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, `O
 | `DROP TABLE` | Apaga a tabela e os dados. | Só com backup ou certeza. |
 | `CREATE INDEX` | Cria um índice. | Colunas de `WHERE`, `JOIN` e `ORDER BY` em consultas frequentes. |
 | `CREATE VIEW` | Dá nome a uma consulta. | Reaproveitar uma consulta; não guarda dados. |
+
+Quando criar um índice: [Banco de dados](/anotacoes/construcao/banco-de-dados/#índices). Como dividir em tabelas: [Modelagem](/anotacoes/projeto/modelagem/).
 
 ## Restrições
 
@@ -124,6 +128,8 @@ SELECT * FROM numerados WHERE n = 1;
 | `ROLLBACK` | Desfaz tudo desde o `BEGIN`. | Erro, ou só um teste. |
 | `SAVEPOINT` | Marca um ponto para voltar. | Desfazer uma parte sem perder o resto. |
 
+O que uma transação garante: [Banco de dados](/anotacoes/construcao/banco-de-dados/#transações).
+
 ## Escolhas
 
 | Opção | Quando usar | Prós | Contras |
@@ -140,22 +146,3 @@ SELECT * FROM numerados WHERE n = 1;
 | Função na coluna filtrada | `WHERE YEAR(data) = 2026` impede o uso do índice comum. | Compare a coluna pura com um intervalo. |
 | Divisão entre inteiros | `1 / 2` dá `0` em bancos como PostgreSQL e SQLite. | Percentuais: multiplique antes por `1.0`. |
 | Soma inflada por `JOIN` | Cada filho repete o pai, e o `SUM` conta o pai várias vezes. | Some cada tabela em uma CTE antes de juntar. |
-
-## Formas normais
-
-| Forma | O que é | Quando usar |
-| --- | --- | --- |
-| 1FN | Um valor por célula, sem listas nem colunas repetidas. | `telefone1` e `telefone2` viram a tabela `telefones`. |
-| 2FN | Nada depende só de uma parte da chave composta. | Em `(pedido_id, produto_id)`, o nome do produto vai para `produtos`. |
-| 3FN | Coluna comum não depende de outra coluna comum. | `cep` e `cidade` no cliente: a cidade depende do CEP. |
-
-## Conceitos
-
-| Conceito | O que é | Quando usar |
-| --- | --- | --- |
-| ACID | Atomicidade, consistência, isolamento e durabilidade. | O que uma transação promete. |
-| Normalização | Cada fato guardado em um só lugar. | Padrão; repita dados só com ganho medido. |
-| Índice | Estrutura ordenada que evita ler a tabela toda. | Acelera a leitura, encarece a escrita. |
-| Chave natural e substituta | Natural vem do mundo (CPF); substituta é gerada (`id`). | Prefira a gerada: dados do mundo mudam. |
-| Chave composta | Chave primária de duas ou mais colunas. | Tabela de ligação: `PRIMARY KEY (aluno_id, turma_id)`. |
-| Relação N para N | Os dois lados têm vários do outro; exige uma tabela no meio. | Alunos e turmas, pedidos e produtos. |
