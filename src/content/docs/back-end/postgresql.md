@@ -4,83 +4,83 @@ title: PostgreSQL
 
 ## psql
 
-| Comando                                  | O que faz | Quando usar |
-| ---------------------------------------- | --------- | ----------- |
-| `psql -h <host> -U <usuario> -d <banco>` |           |             |
-| `\l`                                     |           |             |
-| `\c <banco>`                             |           |             |
-| `\dt`                                    |           |             |
-| `\d <tabela>`                            |           |             |
-| `\du`                                    |           |             |
-| `\x`                                     |           |             |
-| `\timing`                                |           |             |
-| `\i <arquivo>`                           |           |             |
-| `\q`                                     |           |             |
+| Comando | O que faz | Quando usar |
+| --- | --- | --- |
+| `psql -h <host> -U <usuario> -d <banco>` | Conecta ao banco. | Entrar pelo terminal; a porta vai em `-p`. |
+| `\l` | Lista os bancos. | Descobrir o nome certo. |
+| `\c <banco>` | Troca de banco. | Conectou no errado. |
+| `\dt` | Lista as tabelas. | Primeira olhada; `\dt *.*` mostra todos os schemas. |
+| `\d <tabela>` | Mostra colunas, índices e restrições. | Antes de escrever a consulta. |
+| `\du` | Lista usuários e permissões. | Erro de permissão. |
+| `\x` | Alterna a exibição de uma coluna por linha. | Linha larga demais; `\x auto` decide sozinho. |
+| `\timing` | Mostra o tempo de cada comando. | Comparar consultas. |
+| `\i <arquivo>` | Executa um arquivo SQL. | Rodar um script. |
+| `\q` | Sai. | `Ctrl D` faz o mesmo. |
 
 ## Backup
 
-| Comando       | O que faz | Quando usar |
-| ------------- | --------- | ----------- |
-| `pg_dump`     |           |             |
-| `pg_dump -Fc` |           |             |
-| `pg_restore`  |           |             |
+| Comando | O que faz | Quando usar |
+| --- | --- | --- |
+| `pg_dump` | Exporta um banco em SQL. | Backup pequeno e legível; restaure com `psql`. |
+| `pg_dump -Fc` | Exporta em formato próprio, comprimido. | Backup normal: permite restaurar só uma parte. |
+| `pg_restore` | Restaura um backup que não seja SQL puro. | Com `-Fc`; acelere com `-j 4`. |
 
 ## Tipos
 
-| Tipo                                  | Quando usar | Prós | Contras |
-| ------------------------------------- | ----------- | ---- | ------- |
-| `bigint generated always as identity` |             |      |         |
-| `uuid`                                |             |      |         |
-| `text`                                |             |      |         |
-| `varchar(n)`                          |             |      |         |
-| `numeric(p, s)`                       |             |      |         |
-| `timestamptz`                         |             |      |         |
-| `jsonb`                               |             |      |         |
+| Tipo | Quando usar | Prós | Contras |
+| --- | --- | --- | --- |
+| `bigint generated always as identity` | Chave primária comum. | Pequeno, em ordem e rápido. Substitui o `serial`. | Revela quantos registros há. |
+| `uuid` | Chave criada fora do banco ou exposta em URL. | Único entre sistemas; não dá para adivinhar. | 16 bytes; se for aleatório, espalha o índice. |
+| `text` | Qualquer texto. | Sem limite para manter; mesmo desempenho do `varchar`. | O limite, se houver, vai em um `CHECK`. |
+| `varchar(n)` | O limite é regra do negócio. | O banco recusa o que passar. | Mudar o limite exige migração. |
+| `numeric(p, s)` | Dinheiro e valores exatos. | Sem erro de arredondamento binário. | Mais lento que `double precision`. |
+| `timestamptz` | Todo instante no tempo. | Guarda em UTC e converte na leitura. | Não guarda o fuso original. |
+| `jsonb` | Dados de formato variável. | Aceita índice GIN e consulta por chave. | Sem estrutura garantida; evite para o que é fixo. |
 
 ## Índices
 
-| Índice   | Quando usar | Prós | Contras |
-| -------- | ----------- | ---- | ------- |
-| B-tree   |             |      |         |
-| Hash     |             |      |         |
-| GIN      |             |      |         |
-| GiST     |             |      |         |
-| BRIN     |             |      |         |
-| Parcial  |             |      |         |
-| Composto |             |      |         |
+| Índice | Quando usar | Prós | Contras |
+| --- | --- | --- | --- |
+| B-tree | Igualdade, intervalo e ordenação. É o padrão. | Serve para quase tudo. | Não ajuda em `LIKE '%texto'`. |
+| Hash | Só igualdade, em valores longos. | Pode ser menor que o B-tree. | Não ordena nem busca intervalo. |
+| GIN | `jsonb`, arrays e busca textual. | Acha itens dentro do valor. | Escrita mais lenta. |
+| GiST | Geometria, intervalos e proximidade. | Suporta sobreposição e restrição `EXCLUDE`. | Mais lento que o GIN em busca textual. |
+| BRIN | Tabela enorme gravada em ordem, como logs por data. | Minúsculo. | Só funciona se a ordem física acompanhar a coluna. |
+| Parcial | Consultas sempre com o mesmo filtro. | Menor: `WHERE ativo`. | Só vale se a consulta tiver esse filtro. |
+| Composto | Filtro por várias colunas. | Um índice atende à consulta toda. | A ordem importa: funciona melhor a partir da primeira coluna. |
 
 ## Desempenho
 
-| Comando                     | O que faz | Quando usar |
-| --------------------------- | --------- | ----------- |
-| `EXPLAIN`                   |           |             |
-| `EXPLAIN ANALYZE`           |           |             |
-| `VACUUM`                    |           |             |
-| `ANALYZE`                   |           |             |
-| `CREATE INDEX CONCURRENTLY` |           |             |
+| Comando | O que faz | Quando usar |
+| --- | --- | --- |
+| `EXPLAIN` | Mostra o plano estimado, sem executar. | Ver se o índice seria usado. |
+| `EXPLAIN ANALYZE` | **Executa** e mostra tempos reais. | Consulta lenta. Com `UPDATE` ou `DELETE`, use dentro de `BEGIN` e `ROLLBACK`. |
+| `VACUUM` | Libera o espaço de linhas mortas para reuso. | O autovacuum cuida; à mão, após apagar muita coisa. |
+| `ANALYZE` | Atualiza as estatísticas do planejador. | Depois de uma carga grande. |
+| `CREATE INDEX CONCURRENTLY` | Cria o índice sem travar as escritas. | Tabela em uso. Não roda em transação; se falhar, deixa um índice inválido. |
 
 ## Níveis de isolamento
 
-| Nível           | Quando usar | Prós | Contras |
-| --------------- | ----------- | ---- | ------- |
-| Read Committed  |             |      |         |
-| Repeatable Read |             |      |         |
-| Serializable    |             |      |         |
+| Nível | Quando usar | Prós | Contras |
+| --- | --- | --- | --- |
+| Read Committed | Padrão, para quase tudo. | Simples e sem repetir transações. | Duas leituras na mesma transação podem divergir. |
+| Repeatable Read | Relatório com várias consultas. | Vê uma foto única do banco. | Escrita concorrente gera erro: é preciso repetir. |
+| Serializable | Regra que depende de várias linhas. | Como se rodassem uma por vez. | Mais erros de serialização; repetir é obrigatório. |
 
 ## Próprio do PostgreSQL
 
-| Sintaxe                  | O que faz | Quando usar |
-| ------------------------ | --------- | ----------- |
-| `ON CONFLICT`            |           |             |
-| `RETURNING`              |           |             |
-| `FOR UPDATE SKIP LOCKED` |           |             |
-| `DISTINCT ON`            |           |             |
+| Sintaxe | O que faz | Quando usar |
+| --- | --- | --- |
+| `ON CONFLICT` | Insere, ou atualiza/ignora se já existir. | Upsert; exige restrição única na coluna. |
+| `RETURNING` | Devolve as linhas alteradas. | Pegar o `id` gerado sem outra consulta. |
+| `FOR UPDATE SKIP LOCKED` | Trava linhas livres e pula as já travadas. | Fila de tarefas com vários consumidores. |
+| `DISTINCT ON` | Fica com a primeira linha de cada grupo. | O último pedido de cada cliente; depende do `ORDER BY`. |
 
 ## Conceitos
 
 | Conceito | O que é | Quando usar |
-| -------- | ------- | ----------- |
-| MVCC     |         |             |
-| WAL      |         |             |
-| Schema   |         |             |
-| Deadlock |         |             |
+| --- | --- | --- |
+| MVCC | Cada escrita cria uma nova versão da linha. | Leitura não bloqueia escrita; as versões velhas ficam para o `VACUUM`. |
+| WAL | Diário em que toda mudança é gravada antes dos dados. | Recuperação após queda e replicação. |
+| Schema | Espaço de nomes dentro do banco; o padrão é `public`. | Separar módulos no mesmo banco. |
+| Deadlock | Duas transações esperando uma pela outra; o banco cancela uma. | Trave as linhas sempre na mesma ordem. |
